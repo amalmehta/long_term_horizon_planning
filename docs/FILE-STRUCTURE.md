@@ -3,7 +3,6 @@
 ```
 long_term_horizon_planning/
 ├── README.md                      What it is, a screenshot, links
-├── long_term_horizon_planning.md  The project brief (spec, assumptions, changelog)
 ├── inputs/                        Reference material the brief points to
 ├── pilot/                         The Patch World experiment (NumPy only)
 │   ├── env.py                     Tasks, outcomes, visible and hidden verifiers

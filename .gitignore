@@ -30,3 +30,8 @@ inputs/*.pdf
 results/experiments/runs*/
 results/experiments/sft_cache/
 results/experiments/*.log
+
+# Build notes, kept local
+/CLAUDE.md
+/Shortcuts.md
+/long_term_horizon_planning.md

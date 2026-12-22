@@ -29,4 +29,3 @@ An 18-month research program for post-training long-horizon code agents when the
 - [The 50 pre-registered experiments](experiments/registry.py)
 - [System design](docs/SYSTEM-DESIGN.md)
 - [What's where](docs/FILE-STRUCTURE.md)
-- [Project brief](long_term_horizon_planning.md)
