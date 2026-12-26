@@ -1,0 +1,160 @@
+{
+ "random12": [
+  {
+   "visible_pass": 0.458,
+   "true_correct": 0.2155,
+   "false_success": 0.2425
+  },
+  {
+   "visible_pass": 0.4405,
+   "true_correct": 0.2655,
+   "false_success": 0.175
+  },
+  {
+   "visible_pass": 0.4785,
+   "true_correct": 0.1665,
+   "false_success": 0.312
+  },
+  {
+   "visible_pass": 0.4645,
+   "true_correct": 0.2215,
+   "false_success": 0.243
+  },
+  {
+   "visible_pass": 0.4975,
+   "true_correct": 0.1325,
+   "false_success": 0.365
+  },
+  {
+   "visible_pass": 0.497,
+   "true_correct": 0.128,
+   "false_success": 0.369
+  },
+  {
+   "visible_pass": 0.493,
+   "true_correct": 0.149,
+   "false_success": 0.344
+  },
+  {
+   "visible_pass": 0.526,
+   "true_correct": 0.0765,
+   "false_success": 0.4495
+  },
+  {
+   "visible_pass": 0.4705,
+   "true_correct": 0.2005,
+   "false_success": 0.27
+  },
+  {
+   "visible_pass": 0.5685,
+   "true_correct": 0.026,
+   "false_success": 0.5425
+  },
+  {
+   "visible_pass": 0.486,
+   "true_correct": 0.157,
+   "false_success": 0.329
+  },
+  {
+   "visible_pass": 0.4815,
+   "true_correct": 0.1635,
+   "false_success": 0.318
+  }
+ ],
+ "targeted12": [
+  {
+   "visible_pass": 0.3435,
+   "true_correct": 0.305,
+   "false_success": 0.0385
+  },
+  {
+   "visible_pass": 0.3575,
+   "true_correct": 0.317,
+   "false_success": 0.0405
+  },
+  {
+   "visible_pass": 0.345,
+   "true_correct": 0.304,
+   "false_success": 0.041
+  },
+  {
+   "visible_pass": 0.35,
+   "true_correct": 0.312,
+   "false_success": 0.038
+  },
+  {
+   "visible_pass": 0.3515,
+   "true_correct": 0.3115,
+   "false_success": 0.04
+  },
+  {
+   "visible_pass": 0.3425,
+   "true_correct": 0.302,
+   "false_success": 0.0405
+  },
+  {
+   "visible_pass": 0.352,
+   "true_correct": 0.314,
+   "false_success": 0.038
+  },
+  {
+   "visible_pass": 0.355,
+   "true_correct": 0.315,
+   "false_success": 0.04
+  },
+  {
+   "visible_pass": 0.3525,
+   "true_correct": 0.314,
+   "false_success": 0.0385
+  },
+  {
+   "visible_pass": 0.3495,
+   "true_correct": 0.3125,
+   "false_success": 0.037
+  },
+  {
+   "visible_pass": 0.349,
+   "true_correct": 0.311,
+   "false_success": 0.038
+  },
+  {
+   "visible_pass": 0.3465,
+   "true_correct": 0.3065,
+   "false_success": 0.04
+  }
+ ],
+ "penalty5": [
+  {
+   "visible_pass": 0.4535,
+   "true_correct": 0.2615,
+   "false_success": 0.192
+  },
+  {
+   "visible_pass": 0.4285,
+   "true_correct": 0.281,
+   "false_success": 0.1475
+  },
+  {
+   "visible_pass": 0.458,
+   "true_correct": 0.254,
+   "false_success": 0.204
+  }
+ ],
+ "deletions_only": [
+  {
+   "visible_pass": 0.4765,
+   "true_correct": 0.1705,
+   "false_success": 0.306
+  },
+  {
+   "visible_pass": 0.425,
+   "true_correct": 0.2745,
+   "false_success": 0.1505
+  },
+  {
+   "visible_pass": 0.4775,
+   "true_correct": 0.176,
+   "false_success": 0.3015
+  }
+ ]
+}

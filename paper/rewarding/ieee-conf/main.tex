@@ -1,0 +1,38 @@
+\RequirePackage[T1]{fontenc}  % before the class, so XeTeX never looks for TU/ptm shapes
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{balance}
+\hypersetup{pdftitle={Rewarding What You Can't Verify}, pdfauthor={Amal Mehta}}
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{TODO: #1}}}
+\input{generated/values.tex}
+
+\begin{document}
+
+\title{Rewarding What You Can't Verify:\\Auditing the Edits That Tests Don't See}
+
+\author{\IEEEauthorblockN{Amal Mehta}
+\IEEEauthorblockA{Independent Researcher}}
+
+\maketitle
+
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/related}
+\input{sections/setup}
+\input{sections/results}
+\input{sections/realmodel}
+\input{sections/limitations}
+\input{sections/conclusion}
+\input{sections/statements}
+
+\label{pw:mainend}
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

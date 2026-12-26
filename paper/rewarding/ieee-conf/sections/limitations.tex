@@ -1,0 +1,11 @@
+\section{Limitations}
+
+\textbf{Scale.} The world is a toy and the policy a small network that decides each branch on its own. The one larger policy we trained behaved differently. We make no claim about how a language model trained this way would behave.
+
+\textbf{The audit is perfect and the rule knows the hacks.} Our hidden check is never wrong; real reviews are. Our rule names the edits to look for because we designed the actions. Section~\ref{sec:incomplete} shows what an unnamed edit costs.
+
+\textbf{Coverage is visible to the policy.} It is told which branches are tested. When that information is wrong 20\% of the time, false success under the visible reward ends at \valNoisyFlag\% instead of \valCleanFlag\%.
+
+\textbf{Few seeds.} Except where we give 12, results use 3 seeds, and the error bars are standard deviations over seeds, not confidence intervals. Three seeds can mislead: random 10\% audits gave \valRandTen\% on 3 seeds and \valTwelveRand\% on 12. Runs also do not always repeat exactly. The pilot and the later experiment used the same 3 seeds, and one came out differently, which is why their averages are \valAudTenFs\% and \valRandTen\%.
+
+\textbf{The real-model test is separate.} It shows that passes can be wrong. It does not show that training on tests makes them more so.

@@ -1,0 +1,14 @@
+\section{Introduction}
+
+A test suite says whether the code it runs is right. It says nothing about the code it never runs. When passing the tests is the reward, that silence matters: deleting a broken branch that no test reaches costs nothing, while an honest repair can fail.
+
+The full check is often possible but expensive. A person can read the change, or a slower and more thorough suite can run. The question is then where to spend a small number of such checks, or \emph{audits}, during training. This is the setting of scalable oversight~\cite{amodei2016concrete}, applied to code edits.
+
+We study it in a world small enough to run hundreds of times, where the truth about every edit is known. We call an episode a \emph{false success} when it passes the visible tests and is wrong. The paper makes three contributions:
+\begin{itemize}
+\item A small repair world with an exact gap between what tests show and what is true. Training on visible tests alone opens that gap (Section~\ref{sec:visible}).
+\item A comparison of ways to spend audits. At the same 10\% budget, choosing episodes by the edit itself works on all of our seeds and random choice does not (Section~\ref{sec:targeted}). We also show where the rule breaks (Section~\ref{sec:incomplete}) and that it lasts (Section~\ref{sec:long}).
+\item One measurement on a real language model, which shows the same gap before any training on these tests (Section~\ref{sec:real}).
+\end{itemize}
+
+That targeted audits can beat random ones has been shown on language models by Li et al.~\cite{li2026audit}. Our setting is far smaller. What it adds is a different signal, the edit rather than the pass count, and a view of what happens when that signal is incomplete.

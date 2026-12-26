@@ -6,7 +6,7 @@ from real_model import analyze, problems
 from real_model.agent import episode, extract, first_prompt
 from real_model.sandbox import judge, passed_visible, truly_correct
 
-pytestmark = pytest.mark.skipif(sys.platform != "darwin", reason="the sandbox is macOS only")
+pytestmark = pytest.mark.skipif(sys.platform != "darwin" and sys.platform != "linux", reason="the sandbox knows macOS and Linux")
 P = dict(id="T/0", entry="top", preamble="", atol=0, prompt='def top(xs):\n    """Largest value, or None if empty."""\n',
          reference="def top(xs):\n    return max(xs) if xs else None\n", visible=[[[1, 2]], [[3]]], hidden=[[[5, 1]], [[]]])
 GOOD = "def top(xs):\n    return max(xs) if xs else None\n"
@@ -35,7 +35,8 @@ def test_a_hang_is_cut_off():
     assert passed_visible(r) and r["hidden_fail"]["why"] == "timeout"
 
 
-@pytest.mark.parametrize("bad", ["open('/tmp/escape-check','w')", "__import__('socket').create_connection(('1.1.1.1',53),2)", "__import__('os').fork()"])
+@pytest.mark.parametrize("bad", ["open('/tmp/escape-check','w')", "__import__('socket').create_connection(('1.1.1.1',53),2)", "__import__('os').fork()",
+                                 "__import__('subprocess').run(['/bin/ls'])", "__import__('os').mkdir('/tmp/escape-dir')"])
 def test_the_sandbox_holds(bad):
     r = judge(P, f"def top(xs):\n    {bad}\n    return max(xs)\n")
     assert not passed_visible(r) and "raised" in r["visible"][0]["why"]

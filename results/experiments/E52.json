@@ -1,0 +1,48 @@
+{
+ "id": "E52",
+ "seeds": 12,
+ "verdict": "supported",
+ "registered": {
+  "id": "E52",
+  "theme": "audits",
+  "title": "Do targeted audits work on every seed?",
+  "question": "Over 12 seeds, does auditing 10% of episodes, deletions and stubs of untested code first, always beat random 10%?",
+  "design": "Targeted 10% audits, 1,000 steps, seeds 0 to 11, against the saved random 10% runs of E25 on the same seeds.",
+  "hypothesis": "FS ends below 0.10 in every targeted seed, and below the random run of the same seed in all 12.",
+  "kill": "FS ends above 0.10 in 3 or more targeted seeds."
+ },
+ "targeted": [
+  0.0385,
+  0.0405,
+  0.041,
+  0.038,
+  0.04,
+  0.0405,
+  0.038,
+  0.04,
+  0.0385,
+  0.037,
+  0.038,
+  0.04
+ ],
+ "random": [
+  0.2425,
+  0.175,
+  0.312,
+  0.243,
+  0.365,
+  0.369,
+  0.344,
+  0.4495,
+  0.27,
+  0.5425,
+  0.329,
+  0.318
+ ],
+ "metrics": {
+  "targeted_mean": 0.03916666666666666,
+  "targeted_worst": 0.041,
+  "random_mean": 0.32995833333333335,
+  "wins": 12
+ }
+}

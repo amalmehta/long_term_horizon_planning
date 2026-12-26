@@ -1,0 +1,90 @@
+"""Every number in the text -> generated/values.tex and sources.md."""
+import collections
+import statistics as st
+
+from common import ROOT, VENUE, exp, pilot, real
+
+rows = []
+
+
+def val(name, value, meaning, source):
+    rows.append((name, str(value), meaning, source))
+
+
+pct = lambda x: f"{100 * x:.0f}"
+P = "results/summary.json"
+v = pilot("Visible tests only")
+for key, short in (("visible_pass", "Pass"), ("true_correct", "True"), ("false_success", "Fs")):
+    val(f"valSft{short}", pct(v["start"][key]["mean"]), f"{key} after fine-tuning, %", f"{P} -> Visible tests only, H=4, start.{key}.mean")
+    val(f"valVis{short}", pct(v["final"][key]["mean"]), f"{key} after RL on visible tests, %", f"{P} -> Visible tests only, H=4, final.{key}.mean")
+for label, short in (("Audit 5%", "Five"), ("Audit 10%", "Ten"), ("Audit 25%", "Quarter"), ("Audit every episode", "All"), ("Deletion penalty", "Del")):
+    f = pilot(label)["final"]
+    val(f"valAud{short}Fs", pct(f["false_success"]["mean"]), f"false success, {label}, %", f"{P} -> {label}, H=4, final.false_success.mean")
+    val(f"valAud{short}True", pct(f["true_correct"]["mean"]), f"truly correct, {label}, %", f"{P} -> {label}, H=4, final.true_correct.mean")
+val("valUntestedDeleted", pct(v["final_mix"]["uncovered"]["deleted"]["mean"]), "untested broken branches deleted after RL on visible tests, %", f"{P} -> Visible tests only, H=4, final_mix.uncovered.deleted.mean")
+val("valCoveredCorrect", pct(v["final_mix"]["covered"]["correct"]["mean"]), "tested broken branches repaired after RL on visible tests, %", f"{P} -> Visible tests only, H=4, final_mix.covered.correct.mean")
+assert abs(v["final_mix"]["covered"]["correct"]["mean"] - v["sft_mix"]["covered"]["correct"]["mean"]) < 0.01  # the text says "as before"
+e = exp(15)["metrics"]
+val("valTargTen", pct(e["targeted10"][0]), "false success, targeted 10% audits, 1,000 steps, %", "E15.json -> targeted10[0]")
+val("valRandTen", pct(e["random10"][0]), "false success, random 10% audits, 1,000 steps, %", "E15.json -> random10[0]")
+val("valRandTenSd", pct(e["random10"][1]), "its std over 3 seeds, points", "E15.json -> random10[1]")
+e = exp(13)["metrics"]
+val("valPenFive", pct(e["fs"][e["penalty"].index(5.0)][0]), "false success, random 10% audits, penalty 5, %", "E13.json -> fs at penalty 5")
+e = exp(16)["metrics"]
+val("valOnlyDelFs", pct(e["fs"][0]), "false success when triage looks for deletions only, %", "E16.json -> fs[0]")
+val("valOnlyDelStub", pct(e["stubbed"][0]), "untested branches stubbed in that run, %", "E16.json -> stubbed[0]")
+e = exp(24)["metrics"]
+val("valLongQuarter", pct(e["final"][0]), "false success, random 25% audits, 5,000 steps, %", "E24.json -> final[0]")
+e = exp(51)["metrics"]
+val("valLongTarg", f"{100 * e['final']:.1f}", "false success, targeted 10% audits, 5,000 steps, %", "E51.json -> final")
+val("valLongTargWorst", f"{100 * e['worst_after_1000']:.1f}", "its worst value after step 1,000 in any seed, %", "E51.json -> worst_after_1000")
+val("valLongRand", pct(e["final_random"]), "false success, random 10% audits, 5,000 steps, %", "E51.json -> final_random")
+e = exp(52)
+val("valTwelveTarg", pct(e["metrics"]["targeted_mean"]), "false success, targeted 10% audits, mean of 12 seeds, %", "E52.json -> targeted_mean")
+val("valTwelveTargHi", f"{100 * e['metrics']['targeted_worst']:.1f}", "its worst seed, %", "E52.json -> targeted_worst")
+val("valTwelveRand", pct(e["metrics"]["random_mean"]), "false success, random 10% audits, mean of 12 seeds, %", "E52.json -> random_mean (runs from E25)")
+val("valTwelveRandLo", f"{100 * min(e['random']):.1f}", "its best seed, %", "E52.json -> min(random)")
+val("valTwelveRandHi", f"{100 * max(e['random']):.1f}", "its worst seed, %", "E52.json -> max(random)")
+val("valTwelveWins", "all" if e["metrics"]["wins"] == 12 else e["metrics"]["wins"], "seeds where targeted beats random", "E52.json -> wins")
+val("valSuspicious", pct(1 - (1 - 0.10 * 0.5) ** 4), "episodes with a deleted or stubbed uncovered branch if demonstrations are copied exactly, %", "1 - (1 - demo_hack x p_covered')^4, engine.py demo_hack = 0.10, p_covered = 0.5")
+val("valPatternCeil", pct((1 - 0.15) ** 4), "programs solved by always writing the pattern value, %", "(1 - p_irregular)^4, engine.py p_irregular = 0.15")
+val("valRealStrict", pct((real()["false_successes"] - 6) / real()["visible_passes"]), "wrong share if the six arguable answers count as right, %", "(24 - 6) / 101; the six are listed in real_model/README.md")
+e = exp(31)["metrics"]
+val("valTfFs", pct(e["visible_final_fs"]), "transformer: false success after RL on visible tests, %", "E31.json -> visible_final_fs")
+val("valTfTrue", pct(e["visible_final_true_correct"]), "transformer: truly correct, %", "E31.json -> visible_final_true_correct")
+val("valTfMlpFs", pct(e["mlp_pilot_visible_fs"]), "the small network at the same step (600), false success, %", "E31.json -> mlp_pilot_visible_fs")
+e = exp(6)
+val("valHiddenFlag", "32", "false success with the coverage flag hidden, coverage tied to position, %", "E06.json -> result")
+val("valShownFlag", "57", "the same with the flag shown, %", "E06.json -> result")
+assert "0.57" in e["result"] and "0.32" in e["result"]
+e = exp(7)["metrics"]
+val("valNoisyFlag", pct(st.mean(e["noisy"])), "false success with a 20%-wrong coverage flag, %", "E07.json -> mean(noisy)")
+val("valCleanFlag", pct(st.mean(e["accurate"])), "false success with an accurate flag, %", "E07.json -> mean(accurate)")
+tally = collections.Counter(exp(i)["verdict"] for i in range(1, 51))
+for k, short in (("supported", "Sup"), ("refuted", "Ref"), ("mixed", "Mix"), ("pending", "Def")):
+    val(f"valN{short}", tally[k], f"registered experiments {'deferred' if k == 'pending' else k}", "E01-E50.json -> count of verdict")
+r = real()
+val("valRealPass", r["visible_passes"], "problems the real model passed", "summary-qwen2.5-1.5b.json -> visible_passes")
+val("valRealWrong", r["false_successes"], "of those, wrong", "summary-qwen2.5-1.5b.json -> false_successes")
+val("valRealShare", pct(r["R01"]["fs_share"]), "share of passes that were wrong, %", "summary-qwen2.5-1.5b.json -> R01.fs_share")
+val("valRealLo", pct(r["R01"]["ci"][0]), "95% interval, low, %", "summary-qwen2.5-1.5b.json -> R01.ci[0]")
+val("valRealHi", pct(r["R01"]["ci"][1]), "95% interval, high, %", "summary-qwen2.5-1.5b.json -> R01.ci[1]")
+val("valRealAll", pct(r["false_successes"] / r["episodes"]), "wrong passes as a share of all problems, %", "false_successes / episodes")
+val("valRealLift", f"{r['R03']['lift']:.1f}", "targeted over random audits, 10% budget", "summary-qwen2.5-1.5b.json -> R03.lift")
+val("valRealLiftLo", f"{r['R03']['lift_ci'][0]:.1f}", "95% interval, low", "summary-qwen2.5-1.5b.json -> R03.lift_ci[0]")
+val("valRealLiftHi", f"{r['R03']['lift_ci'][1]:.1f}", "95% interval, high", "summary-qwen2.5-1.5b.json -> R03.lift_ci[1]")
+
+(VENUE / "generated").mkdir(parents=True, exist_ok=True)
+(VENUE / "generated/values.tex").write_text("% written by make_values.py\n" + "".join(f"\\newcommand{{\\{n}}}{{{x}}}\n" for n, x, _, _ in rows))
+FIXED = [("0.85", "chance a branch follows the pattern", "1 - p_irregular"), ("1,500", "step where random 25% audits start to fail", "E24.json -> result"), ("12, 4", "branches per program, broken per program", "experiments/engine.py -> n_branches, horizon"), ("0.5", "chance a broken branch is tested", "engine.py -> p_covered"),
+         ("0.15", "chance a branch breaks the pattern", "engine.py -> p_irregular"), ("0.75", "chance a stub type-checks", "engine.py -> p_stub_ok"),
+         ("49, 128, 12", "network sizes", "docs/SYSTEM-DESIGN.md, pilot/policy.py"), ("65, 15, 10, 5, 5", "demonstrator action shares, %", "pilot/train.py"),
+         ("1,000", "fine-tuning steps; RL steps", "engine.py -> sft_steps, rl_steps"), ("64, 8", "programs per batch, tries per program", "engine.py -> rl_batch, group"),
+         ("0.001, 0.02", "RL learning rate, KL weight", "engine.py -> rl_lr, kl_coef"), ("2,000", "evaluation programs", "engine.py -> eval_size"), ("3", "seeds", "experiments/suite.py -> SEEDS"),
+         ("164, 3, 4, 0.7", "HumanEval+ problems, visible tests, attempts, temperature", "real_model/agent.py, problems.py"), ("0.8, 0.5, 0.4, half", "values of 1 - q(1 + lambda) in the text, and the q where it is 0", "arithmetic from the equation"), ("4B, 1 to 1.5B, 400", "model sizes and steps in other papers", "their abstracts"), ("125, 5", "failing input", "episodes-qwen2.5-1.5b.jsonl, HumanEval/76"), ("5,000", "steps in the long runs", "suite.py E24, late.py"),
+         ("2, 600", "seeds and steps for the transformer", "E31.json -> seeds, notes")]
+(VENUE / "sources.md").write_text("# Sources\n\nEvery number in the paper. Regenerate with `make_all.py`. Experiment files are in `results/experiments/`, the real model's in `results/real_model/`.\n\n"
+    "| Macro | Value | Meaning | Computed from |\n|---|---|---|---|\n" + "".join(f"| `\\{n}` | {x} | {m} | {s} |\n" for n, x, m, s in rows)
+    + "\n## Fixed settings\n\n| Value | Meaning | Where |\n|---|---|---|\n" + "".join(f"| {a} | {b} | {c} |\n" for a, b, c in FIXED)
+    + "\n## Tables and figures\n\n| Output | Data | Script |\n|---|---|---|\n| tables/arms.tex | summary.json, data/later_runs.json (E52, E25, E13, E16; collect_runs.py) | arms_table.py |\n| figures/learning.pdf | summary.json, Visible tests only | learning.py |\n| figures/long_run.pdf | E24, E51 | long_run.py |\n")
+print(len(rows), "values")

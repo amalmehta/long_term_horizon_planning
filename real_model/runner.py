@@ -86,6 +86,10 @@ def main():
     exec(job["reference"], ref_ns)
     ref = ref_ns[job["entry"]]
 
+    if sys.platform.startswith("linux"):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import lockdown
+        lockdown.lock()
     ns = {"__name__": "candidate"}
     try:
         exec(job["preamble"], ns)

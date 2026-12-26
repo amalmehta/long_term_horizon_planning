@@ -12,7 +12,7 @@ def load(path=DATA, n_visible=N_VISIBLE):
     with gzip.open(path, "rt") as f:
         for line in f:
             r = json.loads(line)
-            head = r["prompt"].rfind("def " + r["entry_point"])
+            head = max(0, r["prompt"].rfind("def " + r["entry_point"]))  # MBPP+ prompts have no signature
             out.append(dict(
                 id=r["task_id"], entry=r["entry_point"], prompt=r["prompt"],
                 preamble=r["prompt"][:head],  # imports and helpers the prompt gives for free

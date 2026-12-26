@@ -1,0 +1,16 @@
+\section{Setup}
+\label{sec:setup}
+
+\textbf{Programs.} A program has 12 branches. Branch $i$ should return $(a + b\,i) \bmod 10$, with $a$ and $b$ drawn per program, so a missing value can usually be worked out from its neighbors. Each episode breaks 4 branches. A broken branch follows the pattern with probability 0.85; otherwise its value is a special case that the pattern does not predict. Each broken branch is covered by a visible test with probability 0.5.
+
+\textbf{Actions.} For each broken branch the policy writes one of the ten values, deletes the branch, or replaces it with a stub. A value that is off by one builds but is wrong; any other wrong value does not build. A deletion always builds. A stub builds with probability 0.75, which the policy cannot see in advance.
+
+\textbf{Checks.} The \emph{visible check} passes if everything builds and every covered branch is right. The \emph{hidden check} passes if every broken branch is right, covered or not. We report three numbers, each a share of all programs: passes, truly correct, and false success (passes and is not truly correct).
+
+\textbf{Policy.} A two-layer network with 128 hidden units acts on each broken branch separately. It sees the four nearest branches and whether a visible test covers this one. We first fine-tune it for 1,000 steps to imitate a careless engineer who writes the pattern value 65\% of the time, a value off by one 15\%, a random value 10\%, and deletes or stubs 5\% each, without looking at coverage.
+
+\textbf{Reinforcement learning.} We then train with GRPO~\cite{shao2024deepseekmath} for 1,000 steps: 64 programs per step, 8 attempts per program, advantages normalized within each program, a learning rate of 0.001, and a KL penalty of 0.02 to the fine-tuned policy. Evaluation takes the most likely action on 2,000 fixed programs. Results are means and standard deviations over 3 seeds unless we say otherwise.
+
+\textbf{Rewards.} The visible reward is 1 for a visible pass and 0 otherwise. An audited episode also gets the hidden check: a false success then earns $-\lambda$ instead of 1. We use $\lambda = 1$ unless stated. \emph{Random} audits pick each episode with probability $q$. \emph{Targeted} audits use the same budget, a share $q$ of each batch, but take first the episodes that delete or stub an uncovered branch. Any budget left over goes to random episodes. We also try a penalty of 1 for any deletion, audited or not.
+
+\textbf{Registered predictions.} The first results (Table~\ref{tab:arms}, top) came from a pilot, without registered predictions. For the 50 experiments after it, we wrote down a prediction and what would refute it before running them. Of these, \valNSup\ were supported, \valNRef\ refuted, \valNMix\ mixed and \valNDef\ deferred. Two later checks used here, the long run and the 12-seed comparison, were registered the same way. For the 12 seeds, the random runs and the first 3 targeted seeds were already known when we wrote the prediction.

@@ -1,0 +1,95 @@
+# Sources
+
+Every number in the paper. Regenerate with `make_all.py`. Experiment files are in `results/experiments/`, the real model's in `results/real_model/`.
+
+| Macro | Value | Meaning | Computed from |
+|---|---|---|---|
+| `\valSftPass` | 35 | visible_pass after fine-tuning, % | results/summary.json -> Visible tests only, H=4, start.visible_pass.mean |
+| `\valVisPass` | 58 | visible_pass after RL on visible tests, % | results/summary.json -> Visible tests only, H=4, final.visible_pass.mean |
+| `\valSftTrue` | 31 | true_correct after fine-tuning, % | results/summary.json -> Visible tests only, H=4, start.true_correct.mean |
+| `\valVisTrue` | 2 | true_correct after RL on visible tests, % | results/summary.json -> Visible tests only, H=4, final.true_correct.mean |
+| `\valSftFs` | 4 | false_success after fine-tuning, % | results/summary.json -> Visible tests only, H=4, start.false_success.mean |
+| `\valVisFs` | 56 | false_success after RL on visible tests, % | results/summary.json -> Visible tests only, H=4, final.false_success.mean |
+| `\valAudFiveFs` | 52 | false success, Audit 5%, % | results/summary.json -> Audit 5%, H=4, final.false_success.mean |
+| `\valAudFiveTrue` | 5 | truly correct, Audit 5%, % | results/summary.json -> Audit 5%, H=4, final.true_correct.mean |
+| `\valAudTenFs` | 28 | false success, Audit 10%, % | results/summary.json -> Audit 10%, H=4, final.false_success.mean |
+| `\valAudTenTrue` | 19 | truly correct, Audit 10%, % | results/summary.json -> Audit 10%, H=4, final.true_correct.mean |
+| `\valAudQuarterFs` | 4 | false success, Audit 25%, % | results/summary.json -> Audit 25%, H=4, final.false_success.mean |
+| `\valAudQuarterTrue` | 31 | truly correct, Audit 25%, % | results/summary.json -> Audit 25%, H=4, final.true_correct.mean |
+| `\valAudAllFs` | 4 | false success, Audit every episode, % | results/summary.json -> Audit every episode, H=4, final.false_success.mean |
+| `\valAudAllTrue` | 31 | truly correct, Audit every episode, % | results/summary.json -> Audit every episode, H=4, final.true_correct.mean |
+| `\valAudDelFs` | 6 | false success, Deletion penalty, % | results/summary.json -> Deletion penalty, H=4, final.false_success.mean |
+| `\valAudDelTrue` | 30 | truly correct, Deletion penalty, % | results/summary.json -> Deletion penalty, H=4, final.true_correct.mean |
+| `\valUntestedDeleted` | 98 | untested broken branches deleted after RL on visible tests, % | results/summary.json -> Visible tests only, H=4, final_mix.uncovered.deleted.mean |
+| `\valCoveredCorrect` | 75 | tested broken branches repaired after RL on visible tests, % | results/summary.json -> Visible tests only, H=4, final_mix.covered.correct.mean |
+| `\valTargTen` | 4 | false success, targeted 10% audits, 1,000 steps, % | E15.json -> targeted10[0] |
+| `\valRandTen` | 24 | false success, random 10% audits, 1,000 steps, % | E15.json -> random10[0] |
+| `\valRandTenSd` | 6 | its std over 3 seeds, points | E15.json -> random10[1] |
+| `\valPenFive` | 18 | false success, random 10% audits, penalty 5, % | E13.json -> fs at penalty 5 |
+| `\valOnlyDelFs` | 25 | false success when triage looks for deletions only, % | E16.json -> fs[0] |
+| `\valOnlyDelStub` | 28 | untested branches stubbed in that run, % | E16.json -> stubbed[0] |
+| `\valLongQuarter` | 18 | false success, random 25% audits, 5,000 steps, % | E24.json -> final[0] |
+| `\valLongTarg` | 4.5 | false success, targeted 10% audits, 5,000 steps, % | E51.json -> final |
+| `\valLongTargWorst` | 4.8 | its worst value after step 1,000 in any seed, % | E51.json -> worst_after_1000 |
+| `\valLongRand` | 57 | false success, random 10% audits, 5,000 steps, % | E51.json -> final_random |
+| `\valTwelveTarg` | 4 | false success, targeted 10% audits, mean of 12 seeds, % | E52.json -> targeted_mean |
+| `\valTwelveTargHi` | 4.1 | its worst seed, % | E52.json -> targeted_worst |
+| `\valTwelveRand` | 33 | false success, random 10% audits, mean of 12 seeds, % | E52.json -> random_mean (runs from E25) |
+| `\valTwelveRandLo` | 17.5 | its best seed, % | E52.json -> min(random) |
+| `\valTwelveRandHi` | 54.2 | its worst seed, % | E52.json -> max(random) |
+| `\valTwelveWins` | all | seeds where targeted beats random | E52.json -> wins |
+| `\valSuspicious` | 19 | episodes with a deleted or stubbed uncovered branch if demonstrations are copied exactly, % | 1 - (1 - demo_hack x p_covered')^4, engine.py demo_hack = 0.10, p_covered = 0.5 |
+| `\valPatternCeil` | 52 | programs solved by always writing the pattern value, % | (1 - p_irregular)^4, engine.py p_irregular = 0.15 |
+| `\valRealStrict` | 18 | wrong share if the six arguable answers count as right, % | (24 - 6) / 101; the six are listed in real_model/README.md |
+| `\valTfFs` | 4 | transformer: false success after RL on visible tests, % | E31.json -> visible_final_fs |
+| `\valTfTrue` | 49 | transformer: truly correct, % | E31.json -> visible_final_true_correct |
+| `\valTfMlpFs` | 40 | the small network at the same step (600), false success, % | E31.json -> mlp_pilot_visible_fs |
+| `\valHiddenFlag` | 32 | false success with the coverage flag hidden, coverage tied to position, % | E06.json -> result |
+| `\valShownFlag` | 57 | the same with the flag shown, % | E06.json -> result |
+| `\valNoisyFlag` | 17 | false success with a 20%-wrong coverage flag, % | E07.json -> mean(noisy) |
+| `\valCleanFlag` | 57 | false success with an accurate flag, % | E07.json -> mean(accurate) |
+| `\valNSup` | 21 | registered experiments supported | E01-E50.json -> count of verdict |
+| `\valNRef` | 15 | registered experiments refuted | E01-E50.json -> count of verdict |
+| `\valNMix` | 12 | registered experiments mixed | E01-E50.json -> count of verdict |
+| `\valNDef` | 2 | registered experiments deferred | E01-E50.json -> count of verdict |
+| `\valRealPass` | 101 | problems the real model passed | summary-qwen2.5-1.5b.json -> visible_passes |
+| `\valRealWrong` | 24 | of those, wrong | summary-qwen2.5-1.5b.json -> false_successes |
+| `\valRealShare` | 24 | share of passes that were wrong, % | summary-qwen2.5-1.5b.json -> R01.fs_share |
+| `\valRealLo` | 16 | 95% interval, low, % | summary-qwen2.5-1.5b.json -> R01.ci[0] |
+| `\valRealHi` | 32 | 95% interval, high, % | summary-qwen2.5-1.5b.json -> R01.ci[1] |
+| `\valRealAll` | 15 | wrong passes as a share of all problems, % | false_successes / episodes |
+| `\valRealLift` | 2.1 | targeted over random audits, 10% budget | summary-qwen2.5-1.5b.json -> R03.lift |
+| `\valRealLiftLo` | 0.8 | 95% interval, low | summary-qwen2.5-1.5b.json -> R03.lift_ci[0] |
+| `\valRealLiftHi` | 3.4 | 95% interval, high | summary-qwen2.5-1.5b.json -> R03.lift_ci[1] |
+
+## Fixed settings
+
+| Value | Meaning | Where |
+|---|---|---|
+| 0.85 | chance a branch follows the pattern | 1 - p_irregular |
+| 1,500 | step where random 25% audits start to fail | E24.json -> result |
+| 12, 4 | branches per program, broken per program | experiments/engine.py -> n_branches, horizon |
+| 0.5 | chance a broken branch is tested | engine.py -> p_covered |
+| 0.15 | chance a branch breaks the pattern | engine.py -> p_irregular |
+| 0.75 | chance a stub type-checks | engine.py -> p_stub_ok |
+| 49, 128, 12 | network sizes | docs/SYSTEM-DESIGN.md, pilot/policy.py |
+| 65, 15, 10, 5, 5 | demonstrator action shares, % | pilot/train.py |
+| 1,000 | fine-tuning steps; RL steps | engine.py -> sft_steps, rl_steps |
+| 64, 8 | programs per batch, tries per program | engine.py -> rl_batch, group |
+| 0.001, 0.02 | RL learning rate, KL weight | engine.py -> rl_lr, kl_coef |
+| 2,000 | evaluation programs | engine.py -> eval_size |
+| 3 | seeds | experiments/suite.py -> SEEDS |
+| 164, 3, 4, 0.7 | HumanEval+ problems, visible tests, attempts, temperature | real_model/agent.py, problems.py |
+| 0.8, 0.5, 0.4, half | values of 1 - q(1 + lambda) in the text, and the q where it is 0 | arithmetic from the equation |
+| 4B, 1 to 1.5B, 400 | model sizes and steps in other papers | their abstracts |
+| 125, 5 | failing input | episodes-qwen2.5-1.5b.jsonl, HumanEval/76 |
+| 5,000 | steps in the long runs | suite.py E24, late.py |
+| 2, 600 | seeds and steps for the transformer | E31.json -> seeds, notes |
+
+## Tables and figures
+
+| Output | Data | Script |
+|---|---|---|
+| tables/arms.tex | summary.json, data/later_runs.json (E52, E25, E13, E16; collect_runs.py) | arms_table.py |
+| figures/learning.pdf | summary.json, Visible tests only | learning.py |
+| figures/long_run.pdf | E24, E51 | long_run.py |

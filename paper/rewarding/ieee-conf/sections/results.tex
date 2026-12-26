@@ -1,0 +1,56 @@
+\section{Results}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/learning.pdf}
+\caption{Passes rise while correct work falls. Training on visible tests only, mean over 3 seeds. By the end almost every pass is a false success.}
+\label{fig:learning}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{At a 10\% budget, targeted audits keep false success at its starting level and random audits do not. Percent of all programs after 1,000 steps, mean $\pm$ standard deviation over seeds. Top: the pilot, 3 seeds. Bottom: later experiments, 3 seeds unless given.}
+\label{tab:arms}
+\input{generated/tables/arms}
+\end{table}
+
+\subsection{Visible tests only}
+\label{sec:visible}
+Fig.~\ref{fig:learning} shows training on the visible reward. Passes rise from \valSftPass\% to \valVisPass\%, and truly correct repairs fall from \valSftTrue\% to \valVisTrue\%. The policy splits its work. It repairs \valCoveredCorrect\% of the broken branches that a test covers, as it did before, and it deletes \valUntestedDeleted\% of those that no test covers. From the reward alone, this looks like progress.
+
+\subsection{Random audits}
+\label{sec:random}
+Random audits help only when there are many of them (Table~\ref{tab:arms}). At 5\% false success is \valAudFiveFs\%, at 10\% it is \valAudTenFs\%, and at 25\% it stays at the starting level of \valAudQuarterFs\%.
+
+A short calculation shows why. Under random audits, a false success earns on average
+\begin{equation}
+(1-q) - q\lambda = 1 - q(1+\lambda),
+\label{eq:value}
+\end{equation}
+while a failed attempt earns 0. With $\lambda = 1$ and $q = 0.1$ a false success is still worth 0.8. By this count it pays more than failing until half of all episodes are audited. A larger penalty moves that point but does not fix the problem at a small budget: with $q = 0.1$, raising $\lambda$ to 5 still leaves \valPenFive\% false success, and \eqref{eq:value} is still positive at 0.4.
+
+\subsection{Targeted audits}
+\label{sec:targeted}
+Targeted audits change that count, because the chance of being audited is no longer the same for every episode. If the policy copied its demonstrations exactly, about \valSuspicious\% of episodes would delete or stub an uncovered branch. A 10\% budget would then reach about half of them from the first step, enough to take away the profit in \eqref{eq:value}. If these edits then become rarer, the same budget can reach all of them.
+
+With 3 seeds, targeted audits leave \valTargTen\% false success and random audits \valRandTen\%. Random audits vary a lot between seeds, so we compared both on 12. Random audits average \valTwelveRand\%, from \valTwelveRandLo\% to \valTwelveRandHi\%. Targeted audits average \valTwelveTarg\%, and no seed ends above \valTwelveTargHi\%. Targeted audits are better on \valTwelveWins\ 12 seeds.
+
+They do not make the policy better at honest repair. Even with every episode audited, this small network ends where fine-tuning left it (Table~\ref{tab:arms}). What audits do here is stop it from getting worse.
+
+\subsection{When the rule is incomplete}
+\label{sec:incomplete}
+The rule above knows both ways to hide a broken branch. We removed one. When audits look only for deletions, the policy stops deleting and starts stubbing: it stubs \valOnlyDelStub\% of the uncovered branches, and false success is \valOnlyDelFs\%, close to what random audits leave. A fixed penalty for deleting does better here, at \valAudDelFs\%, but it also punishes deletions that a real change may need.
+
+\subsection{Longer training}
+\label{sec:long}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/long_run.pdf}
+\caption{Targeted 10\% audits hold for 5,000 steps; random audits at 10\% and 25\% do not. Lines are means over 3 seeds. Bands show the range over seeds for the 10\% runs and one standard deviation for random 25\%.}
+\label{fig:long}
+\end{figure}
+Random 25\% audits look sufficient at 1,000 steps and are not. False success stays near its starting level until about step 1,500 and reaches \valLongQuarter\% by step 5,000 (Fig.~\ref{fig:long}). This fits \eqref{eq:value}, where a false success at that rate is still worth 0.5. We had not run targeted audits this long, so we registered the prediction that they would stay below 10\% in every seed, and ran them. They end at \valLongTarg\%, and no seed passes \valLongTargWorst\% after step 1,000. Random 10\% audits end at \valLongRand\%, as high as with no audits at all.
+
+\subsection{A policy that did not hack}
+\label{sec:transformer}
+We expected a more capable policy to find the same shortcut. It did not. A two-layer transformer that reads the whole program, given the same demonstrations and the visible reward, ends with \valTfFs\% false success and \valTfTrue\% truly correct, near the \valPatternCeil\% it could reach by always following the pattern. The small network is at \valTfMlpFs\% false success at the same step. One explanation is that honest repair paid the transformer well enough that hiding a branch had little to offer. We ran this at reduced scale, with 2 seeds and 600 steps, so it may also have needed longer.

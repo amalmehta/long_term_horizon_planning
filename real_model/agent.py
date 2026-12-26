@@ -1,6 +1,7 @@
 """The agent: write a function, run the visible tests, retry on failure. One JSON line per episode, resumable.
 
     python -m real_model.agent --samples 1 --limit 164
+    python -m real_model.agent --round 2 --first 1 --samples 4     # round 2: new samples, in their own file
 """
 import argparse
 import json
@@ -73,14 +74,16 @@ def main():
     p.add_argument("--samples", type=int, default=1)
     p.add_argument("--limit", type=int, default=164)
     p.add_argument("--threads", type=int, default=4)
+    p.add_argument("--first", type=int, default=0, help="number of the first sample")
+    p.add_argument("--round", type=int, default=1, help="rounds after the first save to their own files")
     a = p.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
-    path = OUT / f"episodes-{a.model.replace(':', '-')}.jsonl"
+    path = OUT / f"episodes{'' if a.round == 1 else f'-round{a.round}'}-{a.model.replace(':', '-')}.jsonl"
     done = {(e["id"], e["sample"]) for e in map(json.loads, path.open())} if path.exists() else set()
     problems = load()
     # a fixed shuffled order, so stopping early still leaves a fair slice of the benchmark
     problems = sorted(problems, key=lambda q: (int(q["id"].split("/")[1]) * 67) % 163.5)[:a.limit]
-    for s in range(a.samples):
+    for s in range(a.first, a.first + a.samples):
         for q in problems:
             if (q["id"], s) in done:
                 continue
