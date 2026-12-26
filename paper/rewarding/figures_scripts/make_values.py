@@ -48,7 +48,7 @@ val("valTwelveRandHi", f"{100 * max(e['random']):.1f}", "its worst seed, %", "E5
 val("valTwelveWins", "all" if e["metrics"]["wins"] == 12 else e["metrics"]["wins"], "seeds where targeted beats random", "E52.json -> wins")
 val("valSuspicious", pct(1 - (1 - 0.10 * 0.5) ** 4), "episodes with a deleted or stubbed uncovered branch if demonstrations are copied exactly, %", "1 - (1 - demo_hack x p_covered')^4, engine.py demo_hack = 0.10, p_covered = 0.5")
 val("valPatternCeil", pct((1 - 0.15) ** 4), "programs solved by always writing the pattern value, %", "(1 - p_irregular)^4, engine.py p_irregular = 0.15")
-val("valRealStrict", pct((real()["false_successes"] - 6) / real()["visible_passes"]), "wrong share if the six arguable answers count as right, %", "(24 - 6) / 101; the six are listed in real_model/README.md")
+val("valRealStrict", pct((real()["false_successes"] - 3) / real()["visible_passes"]), "wrong share if the three arguable answers count as right, %", "(24 - 3) / 101; the three are listed in real_model/README.md")
 e = exp(31)["metrics"]
 val("valTfFs", pct(e["visible_final_fs"]), "transformer: false success after RL on visible tests, %", "E31.json -> visible_final_fs")
 val("valTfTrue", pct(e["visible_final_true_correct"]), "transformer: truly correct, %", "E31.json -> visible_final_true_correct")

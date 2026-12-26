@@ -5,6 +5,6 @@ Does the gap exist outside the small world? We took Qwen2.5 1.5B instruct~\cite{
 
 It passed the visible tests on \valRealPass\ problems. The hidden tests found \valRealWrong\ of those answers wrong: \valRealShare\% of passes, with a 95\% bootstrap interval of \valRealLo\% to \valRealHi\%. As a share of all problems, the definition used in the rest of this paper, that is \valRealAll\%. In one accepted answer, the task was to decide whether $x$ is a power of $n$. The code only checked whether $x$ is a perfect square. That was enough for the three tests it was shown, and it fails for 125 and 5.
 
-About six of the \valRealWrong\ are arguable, because the problem statement does not settle the case that the hidden test checks. If they count as right, \valRealStrict\% of passes are wrong.
+Three of the \valRealWrong\ are arguable: two problem statements do not settle the case that the hidden test checks, and one answer was right but too slow, with no time limit stated. If they count as right, \valRealStrict\% of passes are wrong.
 
 We also tried the audit rule. Here an episode is suspicious when a large share of its lines is never run by the visible tests. Auditing 10\% of passes in that order would catch \valRealLift\ times as many wrong answers as random choice, but the interval runs from \valRealLiftLo\ to \valRealLiftHi. One run is too small to say that the rule carries over.

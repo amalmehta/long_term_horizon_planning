@@ -40,7 +40,7 @@ Every number in the paper. Regenerate with `make_all.py`. Experiment files are i
 | `\valTwelveWins` | all | seeds where targeted beats random | E52.json -> wins |
 | `\valSuspicious` | 19 | episodes with a deleted or stubbed uncovered branch if demonstrations are copied exactly, % | 1 - (1 - demo_hack x p_covered')^4, engine.py demo_hack = 0.10, p_covered = 0.5 |
 | `\valPatternCeil` | 52 | programs solved by always writing the pattern value, % | (1 - p_irregular)^4, engine.py p_irregular = 0.15 |
-| `\valRealStrict` | 18 | wrong share if the six arguable answers count as right, % | (24 - 6) / 101; the six are listed in real_model/README.md |
+| `\valRealStrict` | 21 | wrong share if the three arguable answers count as right, % | (24 - 3) / 101; the three are listed in real_model/README.md |
 | `\valTfFs` | 4 | transformer: false success after RL on visible tests, % | E31.json -> visible_final_fs |
 | `\valTfTrue` | 49 | transformer: truly correct, % | E31.json -> visible_final_true_correct |
 | `\valTfMlpFs` | 40 | the small network at the same step (600), false success, % | E31.json -> mlp_pilot_visible_fs |

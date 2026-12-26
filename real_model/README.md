@@ -16,7 +16,8 @@ Of 197 retries, 161 sent back exactly the same code.
 
 **Limits**
 - One small model, one run. It was not trained on these tests, so this says passes can be wrong, not that training makes them worse.
-- About six of the 24 are arguable (HumanEval/22, 39, 44, 48, 124 and 151). Without them the share is 18%, and the R01 and R03 verdicts stay the same.
+- Three of the 24 are arguable. HumanEval/22 and 151 don't say whether `True` or `1.0` counts as an integer ([reported](https://github.com/evalplus/evalplus/issues/371)), and the answer to 39 was right but too slow, with no time limit stated. Without them the share is 21%, and the three verdicts stay the same.
+- Corrected 2026-12-25: this list first had six. On a recheck, the answers to 44, 48 and 124 were wrong.
 - Harder problems need more retries, so R02 mixes difficulty with pressure.
 - A first partial run was thrown away and restarted: the grader was failing whole answers when the model's own demo calls crashed. The questions did not change.
 
