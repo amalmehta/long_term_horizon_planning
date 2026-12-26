@@ -14,3 +14,4 @@
 | `zhang2026leaky` | When the Reward Suite Is Leaky: A Preregistered Causal Contr | arXiv:2607.11022 | When the Reward Suite Is Leaky: A Preregistered Causal Contr | 1.00 | verified |
 | `wang2026catch` | {CATCH}: A Controllable Analysis Testbed for Reward Hacking  | arXiv:2609.39533 | CATCH: A Controllable Analysis Testbed for Reward Hacking in | 1.00 | verified |
 | `li2026audit` | Audit Where Hacks Pay: Budgeted Strong-Verifier Audits Again | arXiv:2610.35716 | Audit Where Hacks Pay: Budgeted Strong-Verifier Audits Again | 1.00 | verified |
+| `yu2026sweabs` | {SWE-ABS}: Adversarial Benchmark Strengthening Exposes Infla | arXiv:2603.00520 | SWE-ABS: Adversarial Benchmark Strengthening Exposes Inflate | 1.00 | verified |

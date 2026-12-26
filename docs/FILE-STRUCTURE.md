@@ -15,11 +15,13 @@ long_term_horizon_planning/
 │   ├── suite.py                   Jobs and judges for E01–E30, E39–E44, E48–E50
 │   ├── seq.py, run_seq.py         Transformer policy, probes and monitors (E31–E38)
 │   └── multiagent.py              Planner–executor and reviewers (E45–E47)
+├── real_patches/                  The audit rule on 973 patches by real coding agents; predictions registered first
 ├── tests/
 │   ├── test_pilot.py              Unit, gradient and reproducibility tests
 │   ├── test_engine.py             Engine matches the pilot; engine mechanics
 │   ├── test_seq.py                Transformer sampler, shapes, determinism
-│   └── test_multiagent.py         Multi-agent shapes and determinism
+│   ├── test_multiagent.py         Multi-agent shapes and determinism
+│   └── test_real_patches.py       Diff parsing and the audit scoring
 ├── results/
 │   ├── summary.json               Aggregated results: the website's only input
 │   ├── runs/                      One JSON log per run (regenerable)

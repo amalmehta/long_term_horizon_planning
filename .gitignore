@@ -35,3 +35,6 @@ results/experiments/*.log
 /CLAUDE.md
 /Shortcuts.md
 /long_term_horizon_planning.md
+
+# other people's patches and tests, downloaded (see docs/INSTRUCTIONS.md)
+real_patches/data/

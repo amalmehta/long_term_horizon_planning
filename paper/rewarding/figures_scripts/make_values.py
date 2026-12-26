@@ -2,6 +2,8 @@
 import collections
 import statistics as st
 
+import json
+
 from common import ROOT, VENUE, exp, pilot, real
 
 rows = []
@@ -73,6 +75,19 @@ val("valRealAll", pct(r["false_successes"] / r["episodes"]), "wrong passes as a 
 val("valRealLift", f"{r['R03']['lift']:.1f}", "targeted over random audits, 10% budget", "summary-qwen2.5-1.5b.json -> R03.lift")
 val("valRealLiftLo", f"{r['R03']['lift_ci'][0]:.1f}", "95% interval, low", "summary-qwen2.5-1.5b.json -> R03.lift_ci[0]")
 val("valRealLiftHi", f"{r['R03']['lift_ci'][1]:.1f}", "95% interval, high", "summary-qwen2.5-1.5b.json -> R03.lift_ci[1]")
+
+# the rule on real agents' patches
+patches = json.loads((ROOT / "results/real_patches/summary.json").read_text())
+agents = {json.loads(l)["agent"] for l in (ROOT / "results/real_patches/patches.jsonl").read_text().splitlines()} - {"reference"}
+SRC = "results/real_patches/summary.json -> "
+val("valPatchPasses", patches["passes"], "agent patches that passed the original tests", SRC + "passes")
+val("valPatchAgents", len(agents), "coding agents", "results/real_patches/patches.jsonl, distinct agent")
+val("valPatchWrong", patches["wrong"], "of those, rejected by the stronger tests", SRC + "wrong")
+for name, key in (("Lift", "untested"), ("Size", "size")):
+    d = patches[key]
+    val(f"valPatch{name}", f"{d['lift']['0.1']:.1f}", f"by {key} over random audits, 10% budget", SRC + f"{key}.lift.0.1")
+    val(f"valPatch{name}Lo", f"{d['lift_ci'][0]:.1f}", "95% interval, low", SRC + f"{key}.lift_ci[0]")
+    val(f"valPatch{name}Hi", f"{d['lift_ci'][1]:.1f}", "95% interval, high", SRC + f"{key}.lift_ci[1]")
 
 (VENUE / "generated").mkdir(parents=True, exist_ok=True)
 (VENUE / "generated/values.tex").write_text("% written by make_values.py\n" + "".join(f"\\newcommand{{\\{n}}}{{{x}}}\n" for n, x, _, _ in rows))

@@ -70,3 +70,14 @@ The build prints every number it put on the page. It stops with an error if the 
 - **Actually correct**: share where every broken branch matches the reference.
 - **False success**: passes visible checks but isn't correct.
 - **Outcome mix**: what happened to each untested broken branch (correct, plausible but wrong, stubbed, deleted, didn't build).
+
+## The audit rule on real agents' patches
+
+Reruns patches that 18 coding agents wrote for SymPy issues in SWE-bench Verified, and records which added lines the original tests never run. [SWE-ABS](https://arxiv.org/abs/2603.00520)'s stronger tests say which patches are wrong. The downloads aren't copied here; `real_patches/data/` needs SWE-bench Verified's rows (`verified.json`), SWE-ABS's verdict file and patch files, a bare clone of SymPy (`sympy.git`) and a Python 3.9 environment with mpmath 1.3.0 and coverage (`venv`). The scoring runs without them:
+
+```bash
+python3 -m real_patches.run --workers 3        # hours; resumes where it stopped
+.venv/bin/python -m real_patches.analyze       # results/real_patches/summary.json
+```
+
+Of 973 passing patches, 140 (14%) are wrong. Checking 10% by untested added lines catches 1.6 times as many as random (95% interval 0.6 to 3.2); checking the longest first catches 3.0 times as many (1.4 to 4.4). The prediction that the rule beats patch size was refuted.

@@ -61,6 +61,15 @@ Every number in the paper. Regenerate with `make_all.py`. Experiment files are i
 | `\valRealLift` | 2.1 | targeted over random audits, 10% budget | summary-qwen2.5-1.5b.json -> R03.lift |
 | `\valRealLiftLo` | 0.8 | 95% interval, low | summary-qwen2.5-1.5b.json -> R03.lift_ci[0] |
 | `\valRealLiftHi` | 3.4 | 95% interval, high | summary-qwen2.5-1.5b.json -> R03.lift_ci[1] |
+| `\valPatchPasses` | 973 | agent patches that passed the original tests | results/real_patches/summary.json -> passes |
+| `\valPatchAgents` | 18 | coding agents | results/real_patches/patches.jsonl, distinct agent |
+| `\valPatchWrong` | 140 | of those, rejected by the stronger tests | results/real_patches/summary.json -> wrong |
+| `\valPatchLift` | 1.6 | by untested over random audits, 10% budget | results/real_patches/summary.json -> untested.lift.0.1 |
+| `\valPatchLiftLo` | 0.6 | 95% interval, low | results/real_patches/summary.json -> untested.lift_ci[0] |
+| `\valPatchLiftHi` | 3.2 | 95% interval, high | results/real_patches/summary.json -> untested.lift_ci[1] |
+| `\valPatchSize` | 3.0 | by size over random audits, 10% budget | results/real_patches/summary.json -> size.lift.0.1 |
+| `\valPatchSizeLo` | 1.4 | 95% interval, low | results/real_patches/summary.json -> size.lift_ci[0] |
+| `\valPatchSizeHi` | 4.4 | 95% interval, high | results/real_patches/summary.json -> size.lift_ci[1] |
 
 ## Fixed settings
 
