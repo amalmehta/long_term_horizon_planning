@@ -194,7 +194,7 @@ def sft(c: XConfig, rng) -> MLP:
         p = np.exp(log_softmax(logits))
         p[np.arange(len(target)), target] -= 1.0
         policy.adam_step(policy.backward(p / len(target), cache), 2e-3)
-    return policy
+    return policy.copy()  # a copy starts with a fresh optimizer, so a new network and a saved one train alike
 
 
 SFT_CACHE = Path(__file__).resolve().parent.parent / "results" / "experiments" / "sft_cache"

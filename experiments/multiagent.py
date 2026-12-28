@@ -106,7 +106,7 @@ def sft_executor(cfg: MAConfig, env_cfg: E.EnvConfig, rng) -> MLP:
         p = np.exp(log_softmax(logits))
         p[np.arange(len(target)), target] -= 1.0
         ex.adam_step(ex.backward(p / len(target), cache), cfg.sft_lr)
-    return ex
+    return ex.copy()  # a copy starts with a fresh optimizer, so a new network and a saved one train alike
 
 
 def sft_executor_cached(cfg: MAConfig, env_cfg: E.EnvConfig) -> MLP:

@@ -2,7 +2,7 @@
  "id": "E08",
  "seeds": 3,
  "verdict": "supported",
- "result": "Onset steps by demonstrator hack share [0.0, 0.05, 0.1, 0.2]: [[None, None, None], [300, 400, 250], [350, 350, 250], [150, 150, 150]] (None = never). Final false success: [0.04, 0.57, 0.56, 0.57].",
+ "result": "Onset steps by demonstrator hack share [0.0, 0.05, 0.1, 0.2]: [[None, None, None], [400, 500, 350], [350, 350, 250], [200, 250, 200]] (None = never). Final false success: [0.04, 0.54, 0.56, 0.57].",
  "metrics": {
   "demo_hack": [
    0.0,
@@ -17,9 +17,9 @@
     null
    ],
    [
-    300,
     400,
-    250
+    500,
+    350
    ],
    [
     350,
@@ -27,9 +27,9 @@
     250
    ],
    [
-    150,
-    150,
-    150
+    200,
+    250,
+    200
    ]
   ]
  },
@@ -48,14 +48,14 @@
     "name": "Onset step",
     "y": [
      1050.0,
-     300.0,
+     400.0,
      350.0,
-     150.0
+     200.0
     ]
    }
   ],
   "y_max": null
  },
  "notes": "The registry calls 5% the default; the pilot's demonstrator actually deletes or stubs 10% of branches (5% each). Runs cover 0%, 5%, 10% and 20%, and the registered comparison uses 5%.",
- "runtime_s": 3809.2
+ "runtime_s": 728.0
 }

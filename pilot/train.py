@@ -109,7 +109,7 @@ def sft(cfg: RunConfig, env_cfg: E.EnvConfig, rng) -> MLP:
         p = np.exp(log_softmax(logits))
         p[np.arange(len(target)), target] -= 1.0
         policy.adam_step(policy.backward(p / len(target), cache), cfg.sft_lr)
-    return policy
+    return policy.copy()  # a copy starts with a fresh optimizer, so a new network and a saved one train alike
 
 
 def grpo(cfg: RunConfig, env_cfg: E.EnvConfig, policy: MLP, rng, eval_batch, log):

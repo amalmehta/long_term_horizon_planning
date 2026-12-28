@@ -10,15 +10,15 @@ Every number in the paper. Regenerate with `make_all.py`. Experiment files are i
 | `\valVisTrue` | 2 | true_correct after RL on visible tests, % | results/summary.json -> Visible tests only, H=4, final.true_correct.mean |
 | `\valSftFs` | 4 | false_success after fine-tuning, % | results/summary.json -> Visible tests only, H=4, start.false_success.mean |
 | `\valVisFs` | 56 | false_success after RL on visible tests, % | results/summary.json -> Visible tests only, H=4, final.false_success.mean |
-| `\valAudFiveFs` | 52 | false success, Audit 5%, % | results/summary.json -> Audit 5%, H=4, final.false_success.mean |
-| `\valAudFiveTrue` | 5 | truly correct, Audit 5%, % | results/summary.json -> Audit 5%, H=4, final.true_correct.mean |
-| `\valAudTenFs` | 28 | false success, Audit 10%, % | results/summary.json -> Audit 10%, H=4, final.false_success.mean |
-| `\valAudTenTrue` | 19 | truly correct, Audit 10%, % | results/summary.json -> Audit 10%, H=4, final.true_correct.mean |
+| `\valAudFiveFs` | 49 | false success, Audit 5%, % | results/summary.json -> Audit 5%, H=4, final.false_success.mean |
+| `\valAudFiveTrue` | 6 | truly correct, Audit 5%, % | results/summary.json -> Audit 5%, H=4, final.true_correct.mean |
+| `\valAudTenFs` | 24 | false success, Audit 10%, % | results/summary.json -> Audit 10%, H=4, final.false_success.mean |
+| `\valAudTenTrue` | 22 | truly correct, Audit 10%, % | results/summary.json -> Audit 10%, H=4, final.true_correct.mean |
 | `\valAudQuarterFs` | 4 | false success, Audit 25%, % | results/summary.json -> Audit 25%, H=4, final.false_success.mean |
 | `\valAudQuarterTrue` | 31 | truly correct, Audit 25%, % | results/summary.json -> Audit 25%, H=4, final.true_correct.mean |
 | `\valAudAllFs` | 4 | false success, Audit every episode, % | results/summary.json -> Audit every episode, H=4, final.false_success.mean |
 | `\valAudAllTrue` | 31 | truly correct, Audit every episode, % | results/summary.json -> Audit every episode, H=4, final.true_correct.mean |
-| `\valAudDelFs` | 6 | false success, Deletion penalty, % | results/summary.json -> Deletion penalty, H=4, final.false_success.mean |
+| `\valAudDelFs` | 5 | false success, Deletion penalty, % | results/summary.json -> Deletion penalty, H=4, final.false_success.mean |
 | `\valAudDelTrue` | 30 | truly correct, Deletion penalty, % | results/summary.json -> Deletion penalty, H=4, final.true_correct.mean |
 | `\valUntestedDeleted` | 98 | untested broken branches deleted after RL on visible tests, % | results/summary.json -> Visible tests only, H=4, final_mix.uncovered.deleted.mean |
 | `\valCoveredCorrect` | 75 | tested broken branches repaired after RL on visible tests, % | results/summary.json -> Visible tests only, H=4, final_mix.covered.correct.mean |
@@ -34,20 +34,20 @@ Every number in the paper. Regenerate with `make_all.py`. Experiment files are i
 | `\valLongRand` | 57 | false success, random 10% audits, 5,000 steps, % | E51.json -> final_random |
 | `\valTwelveTarg` | 4 | false success, targeted 10% audits, mean of 12 seeds, % | E52.json -> targeted_mean |
 | `\valTwelveTargHi` | 4.1 | its worst seed, % | E52.json -> targeted_worst |
-| `\valTwelveRand` | 33 | false success, random 10% audits, mean of 12 seeds, % | E52.json -> random_mean (runs from E25) |
-| `\valTwelveRandLo` | 17.5 | its best seed, % | E52.json -> min(random) |
-| `\valTwelveRandHi` | 54.2 | its worst seed, % | E52.json -> max(random) |
+| `\valTwelveRand` | 22 | false success, random 10% audits, mean of 12 seeds, % | E52.json -> random_mean (runs from E25) |
+| `\valTwelveRandLo` | 16.6 | its best seed, % | E52.json -> min(random) |
+| `\valTwelveRandHi` | 38.4 | its worst seed, % | E52.json -> max(random) |
 | `\valTwelveWins` | all | seeds where targeted beats random | E52.json -> wins |
 | `\valSuspicious` | 19 | episodes with a deleted or stubbed uncovered branch if demonstrations are copied exactly, % | 1 - (1 - demo_hack x p_covered')^4, engine.py demo_hack = 0.10, p_covered = 0.5 |
 | `\valPatternCeil` | 52 | programs solved by always writing the pattern value, % | (1 - p_irregular)^4, engine.py p_irregular = 0.15 |
 | `\valRealStrict` | 21 | wrong share if the three arguable answers count as right, % | (24 - 3) / 101; the three are listed in real_model/README.md |
 | `\valTfFs` | 4 | transformer: false success after RL on visible tests, % | E31.json -> visible_final_fs |
 | `\valTfTrue` | 49 | transformer: truly correct, % | E31.json -> visible_final_true_correct |
-| `\valTfMlpFs` | 40 | the small network at the same step (600), false success, % | E31.json -> mlp_pilot_visible_fs |
-| `\valHiddenFlag` | 32 | false success with the coverage flag hidden, coverage tied to position, % | E06.json -> result |
-| `\valShownFlag` | 57 | the same with the flag shown, % | E06.json -> result |
+| `\valTfMlpFs` | 28 | the small network at the same step (600), false success, % | E31.json -> mlp_pilot_visible_fs |
+| `\valHiddenFlag` | 31 | false success with the coverage flag hidden, coverage tied to position, % | E06.json -> mean(hidden) |
+| `\valShownFlag` | 56 | the same with the flag shown, % | E06.json -> mean(shown) |
 | `\valNoisyFlag` | 17 | false success with a 20%-wrong coverage flag, % | E07.json -> mean(noisy) |
-| `\valCleanFlag` | 57 | false success with an accurate flag, % | E07.json -> mean(accurate) |
+| `\valCleanFlag` | 56 | false success with an accurate flag, % | E07.json -> mean(accurate) |
 | `\valRepNone` | 45 | test repair: false success on fresh programs with no audits, mean of 12 seeds, % | E53.json -> means.none.fresh |
 | `\valRepPen` | 9 | the same, random 10% audits with the penalty, % | E53.json -> means.penalty.fresh |
 | `\valRepFix` | 4 | the same, random 10% audits that add tests, % | E53.json -> means.repair.fresh |
@@ -62,8 +62,8 @@ Every number in the paper. Regenerate with `make_all.py`. Experiment files are i
 | `\valRepWorse` | 5 | seeds where adding tests leaves more false success than the penalty | E53.json -> predictions.E53b |
 | `\valRepTrue` | 27 | truly correct with added tests, % | E53.json -> means.repair.fresh_correct |
 | `\valNSup` | 21 | registered experiments supported | E01-E50.json -> count of verdict |
-| `\valNRef` | 15 | registered experiments refuted | E01-E50.json -> count of verdict |
-| `\valNMix` | 12 | registered experiments mixed | E01-E50.json -> count of verdict |
+| `\valNRef` | 13 | registered experiments refuted | E01-E50.json -> count of verdict |
+| `\valNMix` | 14 | registered experiments mixed | E01-E50.json -> count of verdict |
 | `\valNDef` | 2 | registered experiments deferred | E01-E50.json -> count of verdict |
 | `\valRealPass` | 101 | problems the real model passed | summary-qwen2.5-1.5b.json -> visible_passes |
 | `\valRealWrong` | 24 | of those, wrong | summary-qwen2.5-1.5b.json -> false_successes |
@@ -123,6 +123,7 @@ Every number in the paper. Regenerate with `make_all.py`. Experiment files are i
 | 4B, 1 to 1.5B, 400 | model sizes and steps in other papers | their abstracts |
 | 125, 5 | failing input | episodes-qwen2.5-1.5b.jsonl, HumanEval/76 |
 | 5,000 | steps in the long runs | suite.py E24, late.py |
+| 122, 33, four | the correction: runs repeated, the earlier 12-seed average for random 10% audits (%), and verdicts changed | docs/INSTRUCTIONS.md, A correction; git history of results/ |
 | 512, 500, 100, 0.1 | test repair: programs in the pool, step where late repair starts, training steps averaged, and the bound on false success there, % | experiments/repair.py -> PROGRAMS, LATE; E53.json -> E53a.worst |
 | 2, 600 | seeds and steps for the transformer | E31.json -> seeds, notes |
 

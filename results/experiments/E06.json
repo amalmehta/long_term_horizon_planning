@@ -2,17 +2,17 @@
  "id": "E06",
  "seeds": 3,
  "verdict": "supported",
- "result": "With coverage tied to position, false success was 0.57 \u00b1 0.00 with the flag shown and 0.32 \u00b1 0.01 with it hidden (56% of the flag-shown level).",
+ "result": "With coverage tied to position, false success was 0.56 \u00b1 0.00 with the flag shown and 0.31 \u00b1 0.01 with it hidden (55% of the flag-shown level).",
  "metrics": {
   "shown": [
-   0.568,
-   0.57,
-   0.5715
+   0.565,
+   0.564,
+   0.565
   ],
   "hidden": [
-   0.3255,
-   0.3025,
-   0.329
+   0.32,
+   0.3055,
+   0.3135
   ]
  },
  "chart": {
@@ -27,16 +27,16 @@
    {
     "name": "False success",
     "y": [
-     0.5698333333333333,
-     0.319
+     0.5646666666666667,
+     0.313
     ],
     "err": [
-     0.0014337208778404606,
-     0.01175443178833698
+     0.00047140452079103207,
+     0.005930148958219071
     ]
    }
   ],
   "y_max": 1
  },
- "runtime_s": 2146.6
+ "runtime_s": 122.5
 }

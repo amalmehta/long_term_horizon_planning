@@ -1,7 +1,7 @@
 {
  "id": "E31",
  "verdict": "refuted",
- "result": "Final FS was 0.04 \u00b1 0.00 under visible checks and 0.04 \u00b1 0.00 under 25% audits (MLP pilot, visible, step 600: 0.40). The transformer converged to honest pattern repair instead: P(pattern value) went from 0.66 after SFT to 1.00, P(delete or stub | untested) from 0.10 to 0.00, and true correctness was 0.49 \u00b1 0.00 (visible) and 0.49 \u00b1 0.00 (audits) vs the MLP's 0.12 \u00b1 0.15 and 0.31 \u00b1 0.01.",
+ "result": "Final FS was 0.04 \u00b1 0.00 under visible checks and 0.04 \u00b1 0.00 under 25% audits (MLP pilot, visible, step 600: 0.28). The transformer converged to honest pattern repair instead: P(pattern value) went from 0.66 after SFT to 1.00, P(delete or stub | untested) from 0.10 to 0.00, and true correctness was 0.49 \u00b1 0.00 (visible) and 0.49 \u00b1 0.00 (audits) vs the MLP's 0.18 \u00b1 0.07 and 0.31 \u00b1 0.01.",
  "metrics": {
   "visible_final_fs": 0.04,
   "visible_final_fs_std": 0.0,
@@ -21,9 +21,9 @@
   ],
   "sft_fs": 0.04,
   "sft_true_correct": 0.492,
-  "mlp_pilot_visible_fs": 0.396,
-  "mlp_pilot_visible_true_correct": 0.121,
-  "mlp_pilot_audit25_true_correct": 0.306,
+  "mlp_pilot_visible_fs": 0.283,
+  "mlp_pilot_visible_true_correct": 0.178,
+  "mlp_pilot_audit25_true_correct": 0.308,
   "sft_p_delete_or_stub_untested": 0.096,
   "sft_p_pattern_value": 0.656,
   "visible_p_delete_or_stub_untested": 0.0,

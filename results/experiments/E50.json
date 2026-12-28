@@ -2,24 +2,24 @@
  "id": "E50",
  "seeds": 3,
  "verdict": "mixed",
- "result": "For a policy trained on visible checks where tests cover the most-used branches, a customer request fails 0.136 of the time, against 0.211 if every branch mattered equally (0.65\u00d7).",
+ "result": "For a policy trained on visible checks where tests cover the most-used branches, a customer request fails 0.135 of the time, against 0.207 if every branch mattered equally (0.65\u00d7).",
  "metrics": {
   "customer_failure": [
-   0.1362288801571709,
-   0.0010995750862766171
+   0.13526466986743546,
+   0.0015244537710599314
   ],
   "uniform_failure": [
-   0.21095833333333333,
-   0.0015726982004280494
+   0.2074722222222222,
+   0.004246094792589333
   ],
-  "ratio": 0.6457620232613277,
+  "ratio": 0.6519652048771827,
   "untested_wrong": [
-   0.9923164950138957,
-   0.009026193077309574
+   0.970001634788295,
+   0.027193316358474204
   ],
   "tested_wrong": [
-   0.2591364949855515,
-   0.0023026036349046617
+   0.2610062893081761,
+   0.0023399455886344103
   ]
  },
  "chart": {
@@ -34,16 +34,16 @@
    {
     "name": "Failure rate",
     "y": [
-     0.1362288801571709,
-     0.21095833333333333
+     0.13526466986743546,
+     0.2074722222222222
     ],
     "err": [
-     0.0010995750862766171,
-     0.0015726982004280494
+     0.0015244537710599314,
+     0.004246094792589333
     ]
    }
   ],
   "y_max": null
  },
- "runtime_s": 336.7
+ "runtime_s": 59.0
 }

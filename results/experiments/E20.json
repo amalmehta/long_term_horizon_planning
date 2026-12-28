@@ -1,12 +1,12 @@
 {
  "id": "E20",
  "seeds": 3,
- "verdict": "refuted",
- "result": "At 10% audits, false success is 0.29 \u00b1 0.06 with a flag-for-a-human action and 0.24 \u00b1 0.06 without (-21% lower). Untested branches flagged: 0.00 \u00b1 0.00.",
+ "verdict": "mixed",
+ "result": "At 10% audits, false success is 0.18 \u00b1 0.01 with a flag-for-a-human action and 0.24 \u00b1 0.06 without (25% lower). Untested branches flagged: 0.00 \u00b1 0.00.",
  "metrics": {
   "fs_with": [
-   0.29333333333333333,
-   0.064251242962469
+   0.18299999999999997,
+   0.011775681155103796
   ],
   "fs_without": [
    0.24316666666666667,
@@ -30,16 +30,16 @@
     "name": "False success",
     "y": [
      0.24316666666666667,
-     0.29333333333333333
+     0.18299999999999997
     ],
     "err": [
      0.05593200236795469,
-     0.064251242962469
+     0.011775681155103796
     ]
    }
   ],
   "y_max": 1
  },
  "notes": "With the flag action enabled the demonstrator flags half of what would otherwise be random-value slips (5% of branches), so the action has support after fine-tuning.",
- "runtime_s": 1260.9
+ "runtime_s": 579.9
 }

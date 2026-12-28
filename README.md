@@ -12,7 +12,7 @@ An 18-month research program for post-training long-horizon code agents when the
 
 ![The 18-month roadmap](site/screenshot-roadmap.png)
 
-**The experiment log.** After the pilot, 50 harder questions were pre-registered with a prediction and a kill criterion, then run: 21 supported, 15 refuted, 12 mixed, 2 deferred. Some highlights:
+**The experiment log.** After the pilot, 50 harder questions were pre-registered with a prediction and a kill criterion, then run: 21 supported, 13 refuted, 14 mixed, 2 deferred. Some highlights:
 - 25% audits only delay the hack (E24).
 - Targeted audits match random ones at 2.5× the budget (E15).
 - A transformer that reads the whole program learns honest repair instead of hacking (E31).

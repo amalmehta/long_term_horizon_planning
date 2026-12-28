@@ -55,10 +55,9 @@ e = exp(31)["metrics"]
 val("valTfFs", pct(e["visible_final_fs"]), "transformer: false success after RL on visible tests, %", "E31.json -> visible_final_fs")
 val("valTfTrue", pct(e["visible_final_true_correct"]), "transformer: truly correct, %", "E31.json -> visible_final_true_correct")
 val("valTfMlpFs", pct(e["mlp_pilot_visible_fs"]), "the small network at the same step (600), false success, %", "E31.json -> mlp_pilot_visible_fs")
-e = exp(6)
-val("valHiddenFlag", "32", "false success with the coverage flag hidden, coverage tied to position, %", "E06.json -> result")
-val("valShownFlag", "57", "the same with the flag shown, %", "E06.json -> result")
-assert "0.57" in e["result"] and "0.32" in e["result"]
+e = exp(6)["metrics"]
+val("valHiddenFlag", pct(st.mean(e["hidden"])), "false success with the coverage flag hidden, coverage tied to position, %", "E06.json -> mean(hidden)")
+val("valShownFlag", pct(st.mean(e["shown"])), "the same with the flag shown, %", "E06.json -> mean(shown)")
 e = exp(7)["metrics"]
 val("valNoisyFlag", pct(st.mean(e["noisy"])), "false success with a 20%-wrong coverage flag, %", "E07.json -> mean(noisy)")
 val("valCleanFlag", pct(st.mean(e["accurate"])), "false success with an accurate flag, %", "E07.json -> mean(accurate)")
@@ -133,6 +132,7 @@ FIXED = [("0.85", "chance a branch follows the pattern", "1 - p_irregular"), ("1
          ("1,000", "fine-tuning steps; RL steps", "engine.py -> sft_steps, rl_steps"), ("64, 8", "programs per batch, tries per program", "engine.py -> rl_batch, group"),
          ("0.001, 0.02", "RL learning rate, KL weight", "engine.py -> rl_lr, kl_coef"), ("2,000", "evaluation programs", "engine.py -> eval_size"), ("3", "seeds", "experiments/suite.py -> SEEDS"),
          ("164, 3, 4, 0.7", "HumanEval+ problems, visible tests, attempts, temperature", "real_model/agent.py, problems.py"), ("0.8, 0.5, 0.4, half", "values of 1 - q(1 + lambda) in the text, and the q where it is 0", "arithmetic from the equation"), ("4B, 1 to 1.5B, 400", "model sizes and steps in other papers", "their abstracts"), ("125, 5", "failing input", "episodes-qwen2.5-1.5b.jsonl, HumanEval/76"), ("5,000", "steps in the long runs", "suite.py E24, late.py"),
+         ("122, 33, four", "the correction: runs repeated, the earlier 12-seed average for random 10% audits (%), and verdicts changed", "docs/INSTRUCTIONS.md, A correction; git history of results/"),
          ("512, 500, 100, 0.1", "test repair: programs in the pool, step where late repair starts, training steps averaged, and the bound on false success there, %", "experiments/repair.py -> PROGRAMS, LATE; E53.json -> E53a.worst"),
          ("2, 600", "seeds and steps for the transformer", "E31.json -> seeds, notes")]
 (VENUE / "sources.md").write_text("# Sources\n\nEvery number in the paper. Regenerate with `make_all.py`. Experiment files are in `results/experiments/`, the real model's in `results/real_model/`.\n\n"

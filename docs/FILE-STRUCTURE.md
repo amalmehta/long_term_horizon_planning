@@ -23,6 +23,7 @@ long_term_horizon_planning/
 │   ├── test_seq.py                Transformer sampler, shapes, determinism
 │   ├── test_multiagent.py         Multi-agent shapes and determinism
 │   ├── test_real_patches.py       Diff parsing and the audit scoring
+│   ├── test_fresh_optimizer.py    The second stage starts with a fresh optimizer
 │   ├── test_repair.py             The training pool, added tests and verdicts
 │   └── test_django_patches.py     Django log reading, test labels and scoring
 ├── results/

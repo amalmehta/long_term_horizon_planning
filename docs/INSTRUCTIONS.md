@@ -61,6 +61,21 @@ Fixing the tests instead of penalizing the agent (E53, 12 seeds) was registered 
 .venv/bin/python -m experiments.repair --run --workers 2     # results/experiments/E53.json
 ```
 
+## A correction (28 December 2026)
+
+The second stage of training should start with a fresh optimizer. Until this date it did only when the fine-tuned network came from its cache; the first run of each seed kept the optimizer state from fine-tuning. `sft()` now always returns a network with a fresh optimizer, and `tests/test_fresh_optimizer.py` checks it.
+
+Every saved run was replayed for its first two checkpoints to see which way it had started. 122 had carried the optimizer over and were repeated: 23 of the pilot's 42, 96 of the experiment log's, and all 3 of E45. The transformer runs (E31 to E38) and the test repair (E53) always started fresh.
+
+| | Before | After |
+|---|---|---|
+| Random 5% audits, false success, 3 seeds | 52% | 49% |
+| Random 10% audits, 3 seeds (pilot) | 28% | 24% |
+| Random 10% audits, 12 seeds (E25, E52) | 33% | 22% |
+| Targeted 10% audits, 12 seeds (E52) | 4% | 4% |
+
+Verdicts that changed: E19 mixed to supported, E20 refuted to mixed, E43 supported to mixed, E45 refuted to mixed. The predictions and thresholds are as registered.
+
 ## Build and view the website
 
 ```bash

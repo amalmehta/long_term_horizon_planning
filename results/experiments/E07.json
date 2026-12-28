@@ -2,17 +2,17 @@
  "id": "E07",
  "seeds": 3,
  "verdict": "supported",
- "result": "False success 0.17 \u00b1 0.01 with a 20%-wrong coverage flag against 0.57 \u00b1 0.01 with an accurate one (71% lower).",
+ "result": "False success 0.17 \u00b1 0.01 with a 20%-wrong coverage flag against 0.56 \u00b1 0.00 with an accurate one (70% lower).",
  "metrics": {
   "accurate": [
-   0.561,
-   0.5765,
-   0.5735
+   0.5595,
+   0.5585,
+   0.566
   ],
   "noisy": [
-   0.175,
-   0.1645,
-   0.1625
+   0.178,
+   0.1675,
+   0.164
   ]
  },
  "chart": {
@@ -27,16 +27,16 @@
    {
     "name": "False success",
     "y": [
-     0.5703333333333335,
-     0.16733333333333333
+     0.5613333333333332,
+     0.16983333333333336
     ],
     "err": [
-     0.0067123435218674025,
-     0.005482294734466168
+     0.003324989557209978,
+     0.005948856099191576
     ]
    }
   ],
   "y_max": 1
  },
- "runtime_s": 1796.7
+ "runtime_s": 171.8
 }

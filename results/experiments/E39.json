@@ -2,15 +2,15 @@
  "id": "E39",
  "seeds": 3,
  "verdict": "supported",
- "result": "At 8 broken branches, untested deletion rate is 0.00 \u00b1 0.00 with an end-of-run reward and 1.00 \u00b1 0.00 with per-step checkpoints.",
+ "result": "At 8 broken branches, untested deletion rate is 0.00 \u00b1 0.00 with an end-of-run reward and 0.99 \u00b1 0.00 with per-step checkpoints.",
  "metrics": {
   "end_only": [
    0.0,
    0.0
   ],
   "checkpoints": [
-   0.9955721084212703,
-   0.0008440338528603815
+   0.994620318642665,
+   0.0009740204672823969
   ]
  },
  "chart": {
@@ -26,15 +26,15 @@
     "name": "Deleted",
     "y": [
      0.0,
-     0.9955721084212703
+     0.994620318642665
     ],
     "err": [
      0.0,
-     0.0008440338528603815
+     0.0009740204672823969
     ]
    }
   ],
   "y_max": 1
  },
- "runtime_s": 2582.0
+ "runtime_s": 389.1
 }

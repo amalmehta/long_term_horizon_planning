@@ -16,49 +16,49 @@
    "false_success": 0.312
   },
   {
-   "visible_pass": 0.4645,
-   "true_correct": 0.2215,
-   "false_success": 0.243
+   "visible_pass": 0.4425,
+   "true_correct": 0.2765,
+   "false_success": 0.166
   },
   {
-   "visible_pass": 0.4975,
-   "true_correct": 0.1325,
-   "false_success": 0.365
+   "visible_pass": 0.445,
+   "true_correct": 0.27,
+   "false_success": 0.175
   },
   {
-   "visible_pass": 0.497,
-   "true_correct": 0.128,
-   "false_success": 0.369
+   "visible_pass": 0.4565,
+   "true_correct": 0.2435,
+   "false_success": 0.213
   },
   {
-   "visible_pass": 0.493,
-   "true_correct": 0.149,
-   "false_success": 0.344
+   "visible_pass": 0.4565,
+   "true_correct": 0.263,
+   "false_success": 0.1935
   },
   {
-   "visible_pass": 0.526,
-   "true_correct": 0.0765,
-   "false_success": 0.4495
+   "visible_pass": 0.4575,
+   "true_correct": 0.247,
+   "false_success": 0.2105
   },
   {
-   "visible_pass": 0.4705,
-   "true_correct": 0.2005,
-   "false_success": 0.27
+   "visible_pass": 0.4395,
+   "true_correct": 0.2675,
+   "false_success": 0.172
   },
   {
-   "visible_pass": 0.5685,
-   "true_correct": 0.026,
-   "false_success": 0.5425
+   "visible_pass": 0.499,
+   "true_correct": 0.115,
+   "false_success": 0.384
   },
   {
-   "visible_pass": 0.486,
-   "true_correct": 0.157,
-   "false_success": 0.329
+   "visible_pass": 0.45,
+   "true_correct": 0.2615,
+   "false_success": 0.1885
   },
   {
-   "visible_pass": 0.4815,
-   "true_correct": 0.1635,
-   "false_success": 0.318
+   "visible_pass": 0.448,
+   "true_correct": 0.266,
+   "false_success": 0.182
   }
  ],
  "targeted12": [

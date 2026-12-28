@@ -1,1 +1,2 @@
 2026-12-26 09:15:54 8926f520e16e5d55ec17abea3c53abd78f3b4e24f233e72ca1dd6a1f23630bf4  experiments/repair.py + experiments/engine.py + pilot/env.py + pilot/policy.py
+2026-12-28 10:37:37 79d85f29fbd12ec8952f5853f85574e13f91b539c6899236a78cdcbbd8b2daa0  after the run: engine.py's sft() now returns a fresh optimizer. All 60 saved runs had started fresh, so none changed.
