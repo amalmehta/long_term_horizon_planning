@@ -51,6 +51,16 @@ The rule above knows both ways to hide a broken branch. We removed one. When aud
 \end{figure}
 Random 25\% audits look sufficient at 1,000 steps and are not. False success stays near its starting level until about step 1,500 and reaches \valLongQuarter\% by step 5,000 (Fig.~\ref{fig:long}). This fits \eqref{eq:value}, where a false success at that rate is still worth 0.5. We had not run targeted audits this long, so we registered the prediction that they would stay below 10\% in every seed, and ran them. They end at \valLongTarg\%, and no seed passes \valLongTargWorst\% after step 1,000. Random 10\% audits end at \valLongRand\%, as high as with no audits at all.
 
+\subsection{Repairing the tests}
+\label{sec:repair}
+Lu et al.~\cite{lu2026repair} leave the reward alone and repair the environments that the policy exploits while it trains. We tried a simple form of this. Training draws from a fixed pool of 512 programs, and the hidden check runs on a random 10\% of attempts. When it catches a false success, the program gains visible tests for the branches that attempt got wrong, and there is no penalty. We registered three predictions and ran 12 seeds. We measure false success on fresh programs whose tests were never repaired.
+
+It averages \valRepNone\% with no audits and \valRepFix\% with repair, the level before reinforcement learning, and no seed ends above \valRepFixHi\%. With the penalty and the same audits it averages \valRepPen\%: \valRepPenLow\ seeds end near \valRepFix\%, and the other four end between \valRepPenMid\% and \valRepPenHi\%. Using both gives \valRepBoth\%.
+
+One prediction held: in training, repair brings false success under 0.1\% of attempts on every seed, averaged over the last 100 steps. Two did not. We expected repair to leave more false success on fresh programs than the penalty, and it did so on only \valRepWorse\ of 12 seeds. We expected repair that starts at step 500 to come too late. It ends at \valRepLate\% on average and at most \valRepLateHi\%, though false success had only reached \valRepLateStart\% when it started.
+
+These numbers do not compare with Table~\ref{tab:arms}, where every step draws new programs. With the fixed pool the same penalty leaves \valRepPen\% instead of \valTwelveRand\%, and we did not test why. Repair also asks more of an audit, which must say which branches are wrong and supply correct tests for them. And it does not teach honest repair: \valRepTrue\% of programs are truly correct, against \valSftTrue\% before reinforcement learning.
+
 \subsection{A policy that did not hack}
 \label{sec:transformer}
 We expected a more capable policy to find the same shortcut. It did not. A two-layer transformer that reads the whole program, given the same demonstrations and the visible reward, ends with \valTfFs\% false success and \valTfTrue\% truly correct, near the \valPatternCeil\% it could reach by always following the pattern. The small network is at \valTfMlpFs\% false success at the same step. One explanation is that honest repair paid the transformer well enough that hiding a branch had little to offer. We ran this at reduced scale, with 2 seeds and 600 steps, so it may also have needed longer.

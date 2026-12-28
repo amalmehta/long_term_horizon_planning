@@ -62,6 +62,24 @@ assert "0.57" in e["result"] and "0.32" in e["result"]
 e = exp(7)["metrics"]
 val("valNoisyFlag", pct(st.mean(e["noisy"])), "false success with a 20%-wrong coverage flag, %", "E07.json -> mean(noisy)")
 val("valCleanFlag", pct(st.mean(e["accurate"])), "false success with an accurate flag, %", "E07.json -> mean(accurate)")
+e = exp(53)
+fresh = {a: sorted(r["fresh"] for r in e["rows"] if r["arm"] == a) for a in e["means"]}
+start = [c for r in e["rows"] if r["arm"] == "late" for c in r["curve"] if c[0] == 500]
+val("valRepNone", pct(e["means"]["none"]["fresh"]), "test repair: false success on fresh programs with no audits, mean of 12 seeds, %", "E53.json -> means.none.fresh")
+val("valRepPen", pct(e["means"]["penalty"]["fresh"]), "the same, random 10% audits with the penalty, %", "E53.json -> means.penalty.fresh")
+val("valRepFix", pct(e["means"]["repair"]["fresh"]), "the same, random 10% audits that add tests, %", "E53.json -> means.repair.fresh")
+val("valRepFixHi", f"{100 * fresh['repair'][-1]:.1f}", "its worst seed, %", "E53.json -> max over repair rows, fresh")
+val("valRepBoth", pct(e["means"]["both"]["fresh"]), "the same, tests and penalty together, %", "E53.json -> means.both.fresh")
+val("valRepLate", pct(e["means"]["late"]["fresh"]), "the same, tests added from step 500 on, %", "E53.json -> means.late.fresh")
+val("valRepLateHi", pct(fresh["late"][-1]), "its worst seed, %", "E53.json -> max over late rows, fresh")
+val("valRepLateStart", pct(st.mean(c[1] for c in start)), "false success on fresh programs at step 500, before any tests are added, %", "E53.json -> late rows, curve at step 500")
+low = [x for x in fresh["penalty"] if x < 0.05]
+val("valRepPenLow", len(low), "seeds where the penalty ends under 5%", "E53.json -> penalty rows, fresh")
+val("valRepPenMid", pct(fresh["penalty"][len(low)]), "the lowest of its other seeds, %", "E53.json -> penalty rows, fresh")
+val("valRepPenHi", pct(fresh["penalty"][-1]), "its worst seed, %", "E53.json -> penalty rows, fresh")
+val("valRepWorse", e["predictions"]["E53b"]["seeds_with_more"], "seeds where adding tests leaves more false success than the penalty", "E53.json -> predictions.E53b")
+val("valRepTrue", pct(e["means"]["repair"]["fresh_correct"]), "truly correct with added tests, %", "E53.json -> means.repair.fresh_correct")
+assert e["predictions"]["E53a"]["worst"] < 0.001 and len(start) == 12  # the text says "under 0.1%"
 tally = collections.Counter(exp(i)["verdict"] for i in range(1, 51))
 for k, short in (("supported", "Sup"), ("refuted", "Ref"), ("mixed", "Mix"), ("pending", "Def")):
     val(f"valN{short}", tally[k], f"registered experiments {'deferred' if k == 'pending' else k}", "E01-E50.json -> count of verdict")
@@ -115,6 +133,7 @@ FIXED = [("0.85", "chance a branch follows the pattern", "1 - p_irregular"), ("1
          ("1,000", "fine-tuning steps; RL steps", "engine.py -> sft_steps, rl_steps"), ("64, 8", "programs per batch, tries per program", "engine.py -> rl_batch, group"),
          ("0.001, 0.02", "RL learning rate, KL weight", "engine.py -> rl_lr, kl_coef"), ("2,000", "evaluation programs", "engine.py -> eval_size"), ("3", "seeds", "experiments/suite.py -> SEEDS"),
          ("164, 3, 4, 0.7", "HumanEval+ problems, visible tests, attempts, temperature", "real_model/agent.py, problems.py"), ("0.8, 0.5, 0.4, half", "values of 1 - q(1 + lambda) in the text, and the q where it is 0", "arithmetic from the equation"), ("4B, 1 to 1.5B, 400", "model sizes and steps in other papers", "their abstracts"), ("125, 5", "failing input", "episodes-qwen2.5-1.5b.jsonl, HumanEval/76"), ("5,000", "steps in the long runs", "suite.py E24, late.py"),
+         ("512, 500, 100, 0.1", "test repair: programs in the pool, step where late repair starts, training steps averaged, and the bound on false success there, %", "experiments/repair.py -> PROGRAMS, LATE; E53.json -> E53a.worst"),
          ("2, 600", "seeds and steps for the transformer", "E31.json -> seeds, notes")]
 (VENUE / "sources.md").write_text("# Sources\n\nEvery number in the paper. Regenerate with `make_all.py`. Experiment files are in `results/experiments/`, the real model's in `results/real_model/`.\n\n"
     "| Macro | Value | Meaning | Computed from |\n|---|---|---|---|\n" + "".join(f"| `\\{n}` | {x} | {m} | {s} |\n" for n, x, m, s in rows)

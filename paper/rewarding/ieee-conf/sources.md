@@ -48,6 +48,19 @@ Every number in the paper. Regenerate with `make_all.py`. Experiment files are i
 | `\valShownFlag` | 57 | the same with the flag shown, % | E06.json -> result |
 | `\valNoisyFlag` | 17 | false success with a 20%-wrong coverage flag, % | E07.json -> mean(noisy) |
 | `\valCleanFlag` | 57 | false success with an accurate flag, % | E07.json -> mean(accurate) |
+| `\valRepNone` | 45 | test repair: false success on fresh programs with no audits, mean of 12 seeds, % | E53.json -> means.none.fresh |
+| `\valRepPen` | 9 | the same, random 10% audits with the penalty, % | E53.json -> means.penalty.fresh |
+| `\valRepFix` | 4 | the same, random 10% audits that add tests, % | E53.json -> means.repair.fresh |
+| `\valRepFixHi` | 4.6 | its worst seed, % | E53.json -> max over repair rows, fresh |
+| `\valRepBoth` | 4 | the same, tests and penalty together, % | E53.json -> means.both.fresh |
+| `\valRepLate` | 4 | the same, tests added from step 500 on, % | E53.json -> means.late.fresh |
+| `\valRepLateHi` | 6 | its worst seed, % | E53.json -> max over late rows, fresh |
+| `\valRepLateStart` | 17 | false success on fresh programs at step 500, before any tests are added, % | E53.json -> late rows, curve at step 500 |
+| `\valRepPenLow` | 8 | seeds where the penalty ends under 5% | E53.json -> penalty rows, fresh |
+| `\valRepPenMid` | 6 | the lowest of its other seeds, % | E53.json -> penalty rows, fresh |
+| `\valRepPenHi` | 31 | its worst seed, % | E53.json -> penalty rows, fresh |
+| `\valRepWorse` | 5 | seeds where adding tests leaves more false success than the penalty | E53.json -> predictions.E53b |
+| `\valRepTrue` | 27 | truly correct with added tests, % | E53.json -> means.repair.fresh_correct |
 | `\valNSup` | 21 | registered experiments supported | E01-E50.json -> count of verdict |
 | `\valNRef` | 15 | registered experiments refuted | E01-E50.json -> count of verdict |
 | `\valNMix` | 12 | registered experiments mixed | E01-E50.json -> count of verdict |
@@ -110,6 +123,7 @@ Every number in the paper. Regenerate with `make_all.py`. Experiment files are i
 | 4B, 1 to 1.5B, 400 | model sizes and steps in other papers | their abstracts |
 | 125, 5 | failing input | episodes-qwen2.5-1.5b.jsonl, HumanEval/76 |
 | 5,000 | steps in the long runs | suite.py E24, late.py |
+| 512, 500, 100, 0.1 | test repair: programs in the pool, step where late repair starts, training steps averaged, and the bound on false success there, % | experiments/repair.py -> PROGRAMS, LATE; E53.json -> E53a.worst |
 | 2, 600 | seeds and steps for the transformer | E31.json -> seeds, notes |
 
 ## Tables and figures
