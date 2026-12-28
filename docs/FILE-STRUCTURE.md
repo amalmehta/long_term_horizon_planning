@@ -14,7 +14,8 @@ long_term_horizon_planning/
 │   ├── engine.py                  Configurable trainer; reproduces the pilot exactly
 │   ├── suite.py                   Jobs and judges for E01–E30, E39–E44, E48–E50
 │   ├── seq.py, run_seq.py         Transformer policy, probes and monitors (E31–E38)
-│   └── multiagent.py              Planner–executor and reviewers (E45–E47)
+│   ├── multiagent.py              Planner–executor and reviewers (E45–E47)
+│   └── repair.py                  Adding tests to exploited programs instead of penalizing (E53)
 ├── real_patches/                  The audit rule on real coding agents' patches: 973 for SymPy, 2,939 for Django; predictions registered first
 ├── tests/
 │   ├── test_pilot.py              Unit, gradient and reproducibility tests
@@ -22,6 +23,7 @@ long_term_horizon_planning/
 │   ├── test_seq.py                Transformer sampler, shapes, determinism
 │   ├── test_multiagent.py         Multi-agent shapes and determinism
 │   ├── test_real_patches.py       Diff parsing and the audit scoring
+│   ├── test_repair.py             The training pool, added tests and verdicts
 │   └── test_django_patches.py     Django log reading, test labels and scoring
 ├── results/
 │   ├── summary.json               Aggregated results: the website's only input

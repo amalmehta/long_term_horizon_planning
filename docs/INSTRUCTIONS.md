@@ -55,6 +55,12 @@ The 50 pre-registered experiments are defined in `experiments/registry.py`. Thre
 
 Run a subset with `python -m experiments.suite --only E05 E14`. Every job is cached under `results/experiments/runs*/` by a hash of its settings, so reruns only compute what changed. Each experiment writes `results/experiments/EXX.json`; the site shows experiments without one as pending.
 
+Fixing the tests instead of penalizing the agent (E53, 12 seeds) was registered later, in `results/experiments/registered_repair.txt`, and has its own runner:
+
+```bash
+.venv/bin/python -m experiments.repair --run --workers 2     # results/experiments/E53.json
+```
+
 ## Build and view the website
 
 ```bash
