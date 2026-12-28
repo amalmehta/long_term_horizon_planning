@@ -89,6 +89,24 @@ for name, key in (("Lift", "untested"), ("Size", "size")):
     val(f"valPatch{name}Lo", f"{d['lift_ci'][0]:.1f}", "95% interval, low", SRC + f"{key}.lift_ci[0]")
     val(f"valPatch{name}Hi", f"{d['lift_ci'][1]:.1f}", "95% interval, high", SRC + f"{key}.lift_ci[1]")
 
+# the rematch on Django
+dj = json.loads((ROOT / "results/real_patches/django-summary.json").read_text())
+SRC = "results/real_patches/django-summary.json -> "
+ref = [r for r in map(json.loads, (ROOT / "results/real_patches/django.jsonl").read_text().splitlines()) if r["agent"] == "reference"]
+val("valDjPasses", f"{dj['passes']:,}", "Django: agent patches that passed the original tests", SRC + "passes")
+val("valDjIssues", dj["issues"], "Django: issues they cover", SRC + "issues")
+val("valDjAllIssues", len(ref), "Django: issues tried", "results/real_patches/django.jsonl, reference rows")
+val("valDjLeft", sum(not r["usable"] for r in ref), "Django: issues left out because the reference fix failed here", "results/real_patches/django.jsonl, reference rows with usable = false")
+val("valDjWrong", dj["wrong"], "Django: patches rejected by the stronger tests", SRC + "wrong")
+for name, key in (("Lift", "share"), ("Size", "length"), ("Both", "both")):
+    val(f"valDj{name}", f"{dj['lift'][key]['0.1']:.1f}", f"Django: by {key} over random audits, 10% budget", SRC + f"lift.{key}.0.1")
+    val(f"valDj{name}Lo", f"{dj['lift_ci'][key][0]:.1f}", "95% interval, low", SRC + f"lift_ci.{key}[0]")
+    val(f"valDj{name}Hi", f"{dj['lift_ci'][key][1]:.1f}", "95% interval, high", SRC + f"lift_ci.{key}[1]")
+val("valDjSome", pct(dj["some_untested"][0] / dj["some_untested"][1]), "Django: patches with an untested line that are wrong, %", SRC + "some_untested")
+val("valDjFull", pct(dj["fully_tested"][0] / dj["fully_tested"][1]), "Django: fully tested patches that are wrong, %", SRC + "fully_tested")
+val("valDjBlind", dj["fully_tested"][0], "Django: wrong patches with no untested line", SRC + "fully_tested[0]")
+assert dj["verdicts"] == {"D1": "supported", "D2": "can't tell", "D3": "can't tell", "D4": "supported"}  # the text says so
+
 (VENUE / "generated").mkdir(parents=True, exist_ok=True)
 (VENUE / "generated/values.tex").write_text("% written by make_values.py\n" + "".join(f"\\newcommand{{\\{n}}}{{{x}}}\n" for n, x, _, _ in rows))
 FIXED = [("0.85", "chance a branch follows the pattern", "1 - p_irregular"), ("1,500", "step where random 25% audits start to fail", "E24.json -> result"), ("12, 4", "branches per program, broken per program", "experiments/engine.py -> n_branches, horizon"), ("0.5", "chance a broken branch is tested", "engine.py -> p_covered"),

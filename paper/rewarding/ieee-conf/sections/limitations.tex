@@ -8,4 +8,4 @@
 
 \textbf{Few seeds.} Except where we give 12, results use 3 seeds, and the error bars are standard deviations over seeds, not confidence intervals. Three seeds can mislead: random 10\% audits gave \valRandTen\% on 3 seeds and \valTwelveRand\% on 12. Runs also do not always repeat exactly. The pilot and the later experiment used the same 3 seeds, and one came out differently, which is why their averages are \valAudTenFs\% and \valRandTen\%.
 
-\textbf{The real-model test is separate.} It shows that passes can be wrong. It does not show that training on tests makes them more so.
+\textbf{The tests on real code are separate.} They show that passes can be wrong. They do not show that training on tests makes them more so, or that the rule would work as a training signal there. The stronger tests that mark the agents' patches can be wrong too.

@@ -70,6 +70,23 @@ Every number in the paper. Regenerate with `make_all.py`. Experiment files are i
 | `\valPatchSize` | 3.0 | by size over random audits, 10% budget | results/real_patches/summary.json -> size.lift.0.1 |
 | `\valPatchSizeLo` | 1.4 | 95% interval, low | results/real_patches/summary.json -> size.lift_ci[0] |
 | `\valPatchSizeHi` | 4.4 | 95% interval, high | results/real_patches/summary.json -> size.lift_ci[1] |
+| `\valDjPasses` | 2,939 | Django: agent patches that passed the original tests | results/real_patches/django-summary.json -> passes |
+| `\valDjIssues` | 192 | Django: issues they cover | results/real_patches/django-summary.json -> issues |
+| `\valDjAllIssues` | 213 | Django: issues tried | results/real_patches/django.jsonl, reference rows |
+| `\valDjLeft` | 21 | Django: issues left out because the reference fix failed here | results/real_patches/django.jsonl, reference rows with usable = false |
+| `\valDjWrong` | 470 | Django: patches rejected by the stronger tests | results/real_patches/django-summary.json -> wrong |
+| `\valDjLift` | 1.7 | Django: by share over random audits, 10% budget | results/real_patches/django-summary.json -> lift.share.0.1 |
+| `\valDjLiftLo` | 1.2 | 95% interval, low | results/real_patches/django-summary.json -> lift_ci.share[0] |
+| `\valDjLiftHi` | 2.5 | 95% interval, high | results/real_patches/django-summary.json -> lift_ci.share[1] |
+| `\valDjSize` | 1.8 | Django: by length over random audits, 10% budget | results/real_patches/django-summary.json -> lift.length.0.1 |
+| `\valDjSizeLo` | 1.1 | 95% interval, low | results/real_patches/django-summary.json -> lift_ci.length[0] |
+| `\valDjSizeHi` | 2.6 | 95% interval, high | results/real_patches/django-summary.json -> lift_ci.length[1] |
+| `\valDjBoth` | 2.2 | Django: by both over random audits, 10% budget | results/real_patches/django-summary.json -> lift.both.0.1 |
+| `\valDjBothLo` | 1.5 | 95% interval, low | results/real_patches/django-summary.json -> lift_ci.both[0] |
+| `\valDjBothHi` | 3.0 | 95% interval, high | results/real_patches/django-summary.json -> lift_ci.both[1] |
+| `\valDjSome` | 31 | Django: patches with an untested line that are wrong, % | results/real_patches/django-summary.json -> some_untested |
+| `\valDjFull` | 13 | Django: fully tested patches that are wrong, % | results/real_patches/django-summary.json -> fully_tested |
+| `\valDjBlind` | 306 | Django: wrong patches with no untested line | results/real_patches/django-summary.json -> fully_tested[0] |
 
 ## Fixed settings
 
