@@ -81,3 +81,22 @@ python3 -m real_patches.run --workers 3        # hours; resumes where it stopped
 ```
 
 Of 973 passing patches, 140 (14%) are wrong. Checking 10% by untested added lines catches 1.6 times as many as random (95% interval 0.6 to 3.2); checking the longest first catches 3.0 times as many (1.4 to 4.4). The prediction that the rule beats patch size was refuted.
+
+### The rematch on Django
+
+The same comparison on the Django issues, with the predictions in `real_patches/django_registry.py` registered before any patch ran. `real_patches/data/` also needs a bare clone of Django (`django.git`) and two Python environments with coverage and Django's test requirements: `dj39` (Python 3.9) and `dj311` (Python 3.11, for Django 5). The runs use macOS's `sandbox-exec`. The scoring runs without any of that:
+
+```bash
+python3 -m real_patches.django_run --workers 3        # hours; resumes where it stopped
+.venv/bin/python -m real_patches.django_run --score   # results/real_patches/django-summary.json
+```
+
+Of 2,939 passing patches on 192 issues, 470 (16%) are wrong. At 10% checked, against random:
+
+| Check first | Times as many wrong patches caught | 95% interval |
+|---|---|---|
+| Most untested added lines | 1.7 | 1.2 to 2.5 |
+| Longest | 1.8 | 1.1 to 2.6 |
+| Any untested line, then longest | 2.2 | 1.5 to 3.0 |
+
+The rule beat random (D1), and patches with an untested line were wrong 31% of the time against 13% for fully tested ones (D4). Length against the rule (D2) and the combination against length (D3) are too close to call. 306 of the 470 wrong patches have no untested line, so the rule can't flag them. Left out: 21 of 213 issues whose reference fix didn't pass here, 9 patches that timed out and 5 that failed the original tests here.
