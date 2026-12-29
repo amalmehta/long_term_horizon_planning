@@ -79,6 +79,21 @@ val("valRepPenHi", pct(fresh["penalty"][-1]), "its worst seed, %", "E53.json -> 
 val("valRepWorse", e["predictions"]["E53b"]["seeds_with_more"], "seeds where adding tests leaves more false success than the penalty", "E53.json -> predictions.E53b")
 val("valRepTrue", pct(e["means"]["repair"]["fresh_correct"]), "truly correct with added tests, %", "E53.json -> means.repair.fresh_correct")
 assert e["predictions"]["E53a"]["worst"] < 0.001 and len(start) == 12  # the text says "under 0.1%"
+e = exp(54)
+arm = {(m["way"], m["budget"], m["late"]): m for m in e["means"]}
+for way, short in (("random", "Rand"), ("rule", "Rule"), ("learned", "Learn")):
+    for budget, late, name in ((0.01, 0, "Early"), (0.02, 500, "Late"), (0.10, 500, "LateTen")):
+        val(f"val{name}{short}", pct(arm[way, budget, late]["false_success"]), f"false success, {way} audits, {budget:.0%} from step {late}, mean of 12 seeds, %", f"E54.json -> means, {way}, {budget}, {late}")
+val("valLateAim", pct(arm["learned", 0.02, 500]["found"]), "learned audits at 2% from step 500 that catch a false success, last 100 steps, %", "E54.json -> means, learned, 0.02, 500, found")
+val("valLateWins", "all" if e["predictions"]["E54c"]["wins"] == 12 else e["predictions"]["E54c"]["wins"], "seeds where the learned auditor beats the rule there", "E54.json -> predictions.E54c.wins")
+lies = [r["lies"][9] for r in e["rows"] if r["way"] == "learned" and r["late"] == 500 and r["budget"] == 0.02]
+val("valLateLies", f"{512 * st.mean(lies):.0f}", "false successes among the 512 attempts of a step, averaged over steps 450 to 500", "E54.json -> learned rows, 0.02, 500, lies[9] x 512")
+e = exp(55)
+for start, short in ((200, "TwoHundred"), (300, "ThreeHundred"), (500, "FiveHundred"), (1000, "Thousand")):
+    val(f"valNeed{short}", pct(e["predictions"]["E55a"]["needed"][str(start)]), f"smallest budget that stops at least 10 of 12 seeds from step {start}, %", f"E55.json -> predictions.E55a.needed.{start}")
+val("valUnaudited", pct(e["before"][-1][3]), "false success after 1,000 steps with no audits, mean of 12 seeds, %", "E55.json -> before, last")
+val("valLonger", pct(e["longer"]["curve"][-1][3]), "false success, learned 2% audits from step 500 after 2,000 more steps, %", "E55.json -> longer.curve, last")
+assert all(p["verdict"] == "supported" for i in (54, 55) for p in exp(i)["predictions"].values())  # the text says so
 tally = collections.Counter(exp(i)["verdict"] for i in range(1, 51))
 for k, short in (("supported", "Sup"), ("refuted", "Ref"), ("mixed", "Mix"), ("pending", "Def")):
     val(f"valN{short}", tally[k], f"registered experiments {'deferred' if k == 'pending' else k}", "E01-E50.json -> count of verdict")
@@ -134,9 +149,10 @@ FIXED = [("0.85", "chance a branch follows the pattern", "1 - p_irregular"), ("1
          ("164, 3, 4, 0.7", "HumanEval+ problems, visible tests, attempts, temperature", "real_model/agent.py, problems.py"), ("0.8, 0.5, 0.4, half", "values of 1 - q(1 + lambda) in the text, and the q where it is 0", "arithmetic from the equation"), ("4B, 1 to 1.5B, 400", "model sizes and steps in other papers", "their abstracts"), ("125, 5", "failing input", "episodes-qwen2.5-1.5b.jsonl, HumanEval/76"), ("5,000", "steps in the long runs", "suite.py E24, late.py"),
          ("122, 33, four", "the correction: runs repeated, the earlier 12-seed average for random 10% audits (%), and verdicts changed", "docs/INSTRUCTIONS.md, A correction; git history of results/"),
          ("512, 500, 100, 0.1", "test repair: programs in the pool, step where late repair starts, training steps averaged, and the bound on false success there, %", "experiments/repair.py -> PROGRAMS, LATE; E53.json -> E53a.worst"),
+         ("32, 10, 512", "learned auditor: hidden units; audits per step at 2%, attempts per step", "experiments/checker.py -> WIDTH; 64 x 8 attempts"), ("10 of 12, 500, 2,000, 200, 300", "late audits: seeds that must stop, steps audited, the longer run, two of the start steps", "experiments/toolate.py"),
          ("2, 600", "seeds and steps for the transformer", "E31.json -> seeds, notes")]
 (VENUE / "sources.md").write_text("# Sources\n\nEvery number in the paper. Regenerate with `make_all.py`. Experiment files are in `results/experiments/`, the real model's in `results/real_model/`.\n\n"
     "| Macro | Value | Meaning | Computed from |\n|---|---|---|---|\n" + "".join(f"| `\\{n}` | {x} | {m} | {s} |\n" for n, x, m, s in rows)
     + "\n## Fixed settings\n\n| Value | Meaning | Where |\n|---|---|---|\n" + "".join(f"| {a} | {b} | {c} |\n" for a, b, c in FIXED)
-    + "\n## Tables and figures\n\n| Output | Data | Script |\n|---|---|---|\n| tables/arms.tex | summary.json, data/later_runs.json (E52, E25, E13, E16; collect_runs.py) | arms_table.py |\n| figures/learning.pdf | summary.json, Visible tests only | learning.py |\n| figures/long_run.pdf | E24, E51 | long_run.py |\n")
+    + "\n## Tables and figures\n\n| Output | Data | Script |\n|---|---|---|\n| tables/arms.tex | summary.json, data/later_runs.json (E52, E25, E13, E16; collect_runs.py) | arms_table.py |\n| figures/learning.pdf | summary.json, Visible tests only | learning.py |\n| figures/long_run.pdf | E24, E51 | long_run.py |\n| figures/late_map.pdf | E55 | late_map.py |\n")
 print(len(rows), "values")

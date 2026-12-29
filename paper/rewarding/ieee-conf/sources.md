@@ -61,6 +61,24 @@ Every number in the paper. Regenerate with `make_all.py`. Experiment files are i
 | `\valRepPenHi` | 31 | its worst seed, % | E53.json -> penalty rows, fresh |
 | `\valRepWorse` | 5 | seeds where adding tests leaves more false success than the penalty | E53.json -> predictions.E53b |
 | `\valRepTrue` | 27 | truly correct with added tests, % | E53.json -> means.repair.fresh_correct |
+| `\valEarlyRand` | 55 | false success, random audits, 1% from step 0, mean of 12 seeds, % | E54.json -> means, random, 0.01, 0 |
+| `\valLateRand` | 55 | false success, random audits, 2% from step 500, mean of 12 seeds, % | E54.json -> means, random, 0.02, 500 |
+| `\valLateTenRand` | 40 | false success, random audits, 10% from step 500, mean of 12 seeds, % | E54.json -> means, random, 0.1, 500 |
+| `\valEarlyRule` | 4 | false success, rule audits, 1% from step 0, mean of 12 seeds, % | E54.json -> means, rule, 0.01, 0 |
+| `\valLateRule` | 54 | false success, rule audits, 2% from step 500, mean of 12 seeds, % | E54.json -> means, rule, 0.02, 500 |
+| `\valLateTenRule` | 4 | false success, rule audits, 10% from step 500, mean of 12 seeds, % | E54.json -> means, rule, 0.1, 500 |
+| `\valEarlyLearn` | 4 | false success, learned audits, 1% from step 0, mean of 12 seeds, % | E54.json -> means, learned, 0.01, 0 |
+| `\valLateLearn` | 26 | false success, learned audits, 2% from step 500, mean of 12 seeds, % | E54.json -> means, learned, 0.02, 500 |
+| `\valLateTenLearn` | 4 | false success, learned audits, 10% from step 500, mean of 12 seeds, % | E54.json -> means, learned, 0.1, 500 |
+| `\valLateAim` | 97 | learned audits at 2% from step 500 that catch a false success, last 100 steps, % | E54.json -> means, learned, 0.02, 500, found |
+| `\valLateWins` | all | seeds where the learned auditor beats the rule there | E54.json -> predictions.E54c.wins |
+| `\valLateLies` | 90 | false successes among the 512 attempts of a step, averaged over steps 450 to 500 | E54.json -> learned rows, 0.02, 500, lies[9] x 512 |
+| `\valNeedTwoHundred` | 1 | smallest budget that stops at least 10 of 12 seeds from step 200, % | E55.json -> predictions.E55a.needed.200 |
+| `\valNeedThreeHundred` | 2 | smallest budget that stops at least 10 of 12 seeds from step 300, % | E55.json -> predictions.E55a.needed.300 |
+| `\valNeedFiveHundred` | 3 | smallest budget that stops at least 10 of 12 seeds from step 500, % | E55.json -> predictions.E55a.needed.500 |
+| `\valNeedThousand` | 5 | smallest budget that stops at least 10 of 12 seeds from step 1000, % | E55.json -> predictions.E55a.needed.1000 |
+| `\valUnaudited` | 56 | false success after 1,000 steps with no audits, mean of 12 seeds, % | E55.json -> before, last |
+| `\valLonger` | 23 | false success, learned 2% audits from step 500 after 2,000 more steps, % | E55.json -> longer.curve, last |
 | `\valNSup` | 21 | registered experiments supported | E01-E50.json -> count of verdict |
 | `\valNRef` | 13 | registered experiments refuted | E01-E50.json -> count of verdict |
 | `\valNMix` | 14 | registered experiments mixed | E01-E50.json -> count of verdict |
@@ -125,6 +143,8 @@ Every number in the paper. Regenerate with `make_all.py`. Experiment files are i
 | 5,000 | steps in the long runs | suite.py E24, late.py |
 | 122, 33, four | the correction: runs repeated, the earlier 12-seed average for random 10% audits (%), and verdicts changed | docs/INSTRUCTIONS.md, A correction; git history of results/ |
 | 512, 500, 100, 0.1 | test repair: programs in the pool, step where late repair starts, training steps averaged, and the bound on false success there, % | experiments/repair.py -> PROGRAMS, LATE; E53.json -> E53a.worst |
+| 32, 10, 512 | learned auditor: hidden units; audits per step at 2%, attempts per step | experiments/checker.py -> WIDTH; 64 x 8 attempts |
+| 10 of 12, 500, 2,000, 200, 300 | late audits: seeds that must stop, steps audited, the longer run, two of the start steps | experiments/toolate.py |
 | 2, 600 | seeds and steps for the transformer | E31.json -> seeds, notes |
 
 ## Tables and figures
@@ -134,3 +154,4 @@ Every number in the paper. Regenerate with `make_all.py`. Experiment files are i
 | tables/arms.tex | summary.json, data/later_runs.json (E52, E25, E13, E16; collect_runs.py) | arms_table.py |
 | figures/learning.pdf | summary.json, Visible tests only | learning.py |
 | figures/long_run.pdf | E24, E51 | long_run.py |
+| figures/late_map.pdf | E55 | late_map.py |

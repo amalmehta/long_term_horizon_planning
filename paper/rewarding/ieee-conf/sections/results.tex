@@ -41,6 +41,20 @@ They do not make the policy better at honest repair. Even with every episode aud
 \label{sec:incomplete}
 The rule above knows both ways to hide a broken branch. We removed one. When audits look only for deletions, the policy stops deleting and starts stubbing: it stubs \valOnlyDelStub\% of the uncovered branches, and false success is \valOnlyDelFs\%, close to what random audits leave. A fixed penalty for deleting does better here, at \valAudDelFs\%, but it also punishes deletions that a real change may need.
 
+\subsection{Learning where to look}
+\label{sec:learned}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/late_map.pdf}
+\caption{The later audits start, the more it takes. False success (\%) after 500 steps of learned audits, mean over 12 seeds. Above the line, at least 10 of 12 seeds end below 10\%.}
+\label{fig:late}
+\end{figure}
+The rule needs us to name the edits. We replaced it with a second small network, trained alongside the policy, that sees what a reviewer could: the neighbors of each broken branch, whether a test covers it, what the policy did there, and whether the tests pass. It is not told which edits hide a failure. It scores every attempt, the highest scores are audited, and it learns only from what those audits find.
+
+Started at the first step, it needs very little. With 1\% of attempts audited, false success ends at \valEarlyLearn\% over 12 seeds, the same as with the rule, against \valEarlyRand\% for random audits. Started at step 500, once the policy has begun to hide branches, 2\% is not enough. False success ends at \valLateLearn\%, though \valLateAim\% of the last audits catch one. By then a step holds about \valLateLies\ false successes among its 512 attempts, and 2\% pays for 10 audits. Aim still helps: the rule ends at \valLateRule\%, higher on \valLateWins\ 12 seeds. At 10\% both end at \valLateTenLearn\%.
+
+To see where late audits stop working, we varied when they start and how many there are (Fig.~\ref{fig:late}). Each point gets 500 steps of audits. We call a budget enough if at least 10 of 12 seeds end below 10\%. The budget needed is \valNeedTwoHundred\% from step 200, \valNeedThreeHundred\% from step 300, \valNeedFiveHundred\% from step 500 and \valNeedThousand\% from step 1,000, where false success had already reached \valUnaudited\%. More time does not replace a larger budget: 2\% from step 500 still leaves \valLonger\% after 2,000 steps of audits. All eight predictions for these two experiments held. For the first, pilot runs on other seeds had already shown us what to expect.
+
 \subsection{Longer training}
 \label{sec:long}
 \begin{figure}[t]

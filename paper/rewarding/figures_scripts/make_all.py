@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SCRIPTS = ["make_values.py", "arms_table.py", "learning.py", "long_run.py"]
+SCRIPTS = ["make_values.py", "arms_table.py", "learning.py", "long_run.py", "late_map.py"]
 
 
 def main():

@@ -2,7 +2,7 @@
 
 \textbf{Scale.} The world is a toy and the policy a small network that decides each branch on its own. The one larger policy we trained behaved differently. We make no claim about how a language model trained this way would behave.
 
-\textbf{The audit is perfect and the rule knows the hacks.} Our hidden check is never wrong; real reviews are. Our rule names the edits to look for because we designed the actions. Section~\ref{sec:incomplete} shows what an unnamed edit costs.
+\textbf{The audit is perfect and the rule knows the hacks.} Our hidden check is never wrong; real reviews are. Our rule names the edits to look for because we designed the actions. Section~\ref{sec:incomplete} shows what an unnamed edit costs. The learned auditor in Section~\ref{sec:learned} is not given that list, but it trains on the same perfect checks, in a world with only two ways to hide a branch.
 
 \textbf{Coverage is visible to the policy.} It is told which branches are tested. When that information is wrong 20\% of the time, false success under the visible reward ends at \valNoisyFlag\% instead of \valCleanFlag\%.
 
