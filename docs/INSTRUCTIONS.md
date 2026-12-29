@@ -73,6 +73,12 @@ How late the checks can start, and how many it then takes (E55, 12 seeds a point
 .venv/bin/python -m experiments.toolate --run --workers 5    # results/experiments/E55.json
 ```
 
+Hidden checks that make mistakes (E56, 12 seeds a point) were registered before any of those seeds ran, in `results/experiments/registered_wrongchecks.txt`. Three of the four predictions held. E56d did not: a check that misses half is worth half a check up to 75% misses, but at 90% even a 20% budget stops nothing.
+
+```bash
+.venv/bin/python -m experiments.wrongchecks --run --workers 9    # results/experiments/E56.json
+```
+
 ## A correction (28 December 2026)
 
 The second stage of training should start with a fresh optimizer. Until this date it did only when the fine-tuned network came from its cache; the first run of each seed kept the optimizer state from fine-tuning. `sft()` now always returns a network with a fresh optimizer, and `tests/test_fresh_optimizer.py` checks it.
