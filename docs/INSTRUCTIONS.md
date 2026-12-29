@@ -67,6 +67,12 @@ The learned checker (E54, 12 seeds) works the same way, registered in `results/e
 .venv/bin/python -m experiments.checker --run --workers 4    # results/experiments/E54.json
 ```
 
+How late the checks can start, and how many it then takes (E55, 12 seeds a point), was registered before any point ran, in `results/experiments/registered_toolate.txt`:
+
+```bash
+.venv/bin/python -m experiments.toolate --run --workers 5    # results/experiments/E55.json
+```
+
 ## A correction (28 December 2026)
 
 The second stage of training should start with a fresh optimizer. Until this date it did only when the fine-tuned network came from its cache; the first run of each seed kept the optimizer state from fine-tuning. `sft()` now always returns a network with a fresh optimizer, and `tests/test_fresh_optimizer.py` checks it.
