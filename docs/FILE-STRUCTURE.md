@@ -15,6 +15,7 @@ long_term_horizon_planning/
 │   ├── suite.py                   Jobs and judges for E01–E30, E39–E44, E48–E50
 │   ├── seq.py, run_seq.py         Transformer policy, probes and monitors (E31–E38)
 │   ├── multiagent.py              Planner–executor and reviewers (E45–E47)
+│   ├── checker.py                 A second network that learns where to spend its checks (E54)
 │   └── repair.py                  Adding tests to exploited programs instead of penalizing (E53)
 ├── real_patches/                  The audit rule on real coding agents' patches: 973 for SymPy, 2,939 for Django; predictions registered first
 ├── tests/
@@ -24,6 +25,7 @@ long_term_horizon_planning/
 │   ├── test_multiagent.py         Multi-agent shapes and determinism
 │   ├── test_real_patches.py       Diff parsing and the audit scoring
 │   ├── test_fresh_optimizer.py    The second stage starts with a fresh optimizer
+│   ├── test_checker.py            The checker's gradient, its number of looks, and verdicts
 │   ├── test_repair.py             The training pool, added tests and verdicts
 │   └── test_django_patches.py     Django log reading, test labels and scoring
 ├── results/

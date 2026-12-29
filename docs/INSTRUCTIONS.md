@@ -61,6 +61,12 @@ Fixing the tests instead of penalizing the agent (E53, 12 seeds) was registered 
 .venv/bin/python -m experiments.repair --run --workers 2     # results/experiments/E53.json
 ```
 
+The learned checker (E54, 12 seeds) works the same way, registered in `results/experiments/registered_checker.txt`. A pilot on other seeds came first, and the file says so:
+
+```bash
+.venv/bin/python -m experiments.checker --run --workers 4    # results/experiments/E54.json
+```
+
 ## A correction (28 December 2026)
 
 The second stage of training should start with a fresh optimizer. Until this date it did only when the fine-tuned network came from its cache; the first run of each seed kept the optimizer state from fine-tuning. `sft()` now always returns a network with a fresh optimizer, and `tests/test_fresh_optimizer.py` checks it.
