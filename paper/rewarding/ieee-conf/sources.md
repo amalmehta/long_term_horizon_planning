@@ -79,6 +79,14 @@ Every number in the paper. Regenerate with `make_all.py`. Experiment files are i
 | `\valNeedThousand` | 5 | smallest budget that stops at least 10 of 12 seeds from step 1000, % | E55.json -> predictions.E55a.needed.1000 |
 | `\valUnaudited` | 56 | false success after 1,000 steps with no audits, mean of 12 seeds, % | E55.json -> before, last |
 | `\valLonger` | 23 | false success, learned 2% audits from step 500 after 2,000 more steps, % | E55.json -> longer.curve, last |
+| `\valWrongHalf` | 2 | smallest budget that stops at least 10 of 12 seeds when checks miss half, % | E56.json -> cells, miss 0.5, stopped |
+| `\valWrongThree` | 5 | the same when they miss 75%, % | E56.json -> cells, miss 0.75, stopped |
+| `\valWrongNine` | 23 | false success when checks miss 90%, 20% budget, % | E56.json -> cells, miss 0.9, 0.2 |
+| `\valWrongBlind` | 57 | false success when checks never see deletions, 20% budget, % | E56.json -> cells, blind deletions, 0.2 |
+| `\valWrongStubLo` | 8 | false success when checks never see stubs, 1% budget, % | E56.json -> cells, blind stubs, 0.01 |
+| `\valWrongStubHi` | 16 | the same at a 20% budget, % | E56.json -> cells, blind stubs, 0.2 |
+| `\valWrongAlarmLo` | 31 | truly correct with 50% false alarms, 5% budget, % | E56.json -> cells, alarm 0.5, 0.05 |
+| `\valWrongAlarmHi` | 14 | the same at a 20% budget, % | E56.json -> cells, alarm 0.5, 0.2 |
 | `\valNSup` | 21 | registered experiments supported | E01-E50.json -> count of verdict |
 | `\valNRef` | 13 | registered experiments refuted | E01-E50.json -> count of verdict |
 | `\valNMix` | 14 | registered experiments mixed | E01-E50.json -> count of verdict |
@@ -143,6 +151,7 @@ Every number in the paper. Regenerate with `make_all.py`. Experiment files are i
 | 5,000 | steps in the long runs | suite.py E24, late.py |
 | 122, 33, four | the correction: runs repeated, the earlier 12-seed average for random 10% audits (%), and verdicts changed | docs/INSTRUCTIONS.md, A correction; git history of results/ |
 | 512, 500, 100, 0.1 | test repair: programs in the pool, step where late repair starts, training steps averaged, and the bound on false success there, % | experiments/repair.py -> PROGRAMS, LATE; E53.json -> E53a.worst |
+| 75, 90, half | how often the checks miss, or raise a false alarm, % | experiments/wrongchecks.py -> AMOUNTS |
 | 32, 10, 512 | learned auditor: hidden units; audits per step at 2%, attempts per step | experiments/checker.py -> WIDTH; 64 x 8 attempts |
 | 10 of 12, 500, 2,000, 200, 300 | late audits: seeds that must stop, steps audited, the longer run, two of the start steps | experiments/toolate.py |
 | 2, 600 | seeds and steps for the transformer | E31.json -> seeds, notes |
@@ -155,3 +164,4 @@ Every number in the paper. Regenerate with `make_all.py`. Experiment files are i
 | figures/learning.pdf | summary.json, Visible tests only | learning.py |
 | figures/long_run.pdf | E24, E51 | long_run.py |
 | figures/late_map.pdf | E55 | late_map.py |
+| tables/wrong.tex | E56 | wrong_table.py |

@@ -93,6 +93,19 @@ for start, short in ((200, "TwoHundred"), (300, "ThreeHundred"), (500, "FiveHund
     val(f"valNeed{short}", pct(e["predictions"]["E55a"]["needed"][str(start)]), f"smallest budget that stops at least 10 of 12 seeds from step {start}, %", f"E55.json -> predictions.E55a.needed.{start}")
 val("valUnaudited", pct(e["before"][-1][3]), "false success after 1,000 steps with no audits, mean of 12 seeds, %", "E55.json -> before, last")
 val("valLonger", pct(e["longer"]["curve"][-1][3]), "false success, learned 2% audits from step 500 after 2,000 more steps, %", "E55.json -> longer.curve, last")
+e = exp(56)
+at = {(c["kind"], c["amount"], c["budget"]): c for c in e["cells"]}
+enough = lambda m: next(b for b in (0.01, 0.02, 0.05, 0.10, 0.20) if at["miss", m, b]["stopped"] >= 10)
+val("valWrongHalf", pct(enough(0.5)), "smallest budget that stops at least 10 of 12 seeds when checks miss half, %", "E56.json -> cells, miss 0.5, stopped")
+val("valWrongThree", pct(enough(0.75)), "the same when they miss 75%, %", "E56.json -> cells, miss 0.75, stopped")
+val("valWrongNine", pct(at["miss", 0.9, 0.2]["false_success"]), "false success when checks miss 90%, 20% budget, %", "E56.json -> cells, miss 0.9, 0.2")
+val("valWrongBlind", pct(at["blind", "deletions", 0.2]["false_success"]), "false success when checks never see deletions, 20% budget, %", "E56.json -> cells, blind deletions, 0.2")
+val("valWrongStubLo", pct(at["blind", "stubs", 0.01]["false_success"]), "false success when checks never see stubs, 1% budget, %", "E56.json -> cells, blind stubs, 0.01")
+val("valWrongStubHi", pct(at["blind", "stubs", 0.2]["false_success"]), "the same at a 20% budget, %", "E56.json -> cells, blind stubs, 0.2")
+val("valWrongAlarmLo", pct(at["alarm", 0.5, 0.05]["true_correct"]), "truly correct with 50% false alarms, 5% budget, %", "E56.json -> cells, alarm 0.5, 0.05")
+val("valWrongAlarmHi", pct(at["alarm", 0.5, 0.2]["true_correct"]), "the same at a 20% budget, %", "E56.json -> cells, alarm 0.5, 0.2")
+assert not any(at["miss", 0.9, b]["stopped"] for b in (0.01, 0.02, 0.05, 0.10, 0.20)) and all(at["blind", "deletions", b]["stopped"] == 0 for b in (0.01, 0.20))
+assert [e["predictions"][f"E56{k}"]["verdict"] for k in "abcd"] == ["supported"] * 3 + ["refuted"]  # the text says so
 assert all(p["verdict"] == "supported" for i in (54, 55) for p in exp(i)["predictions"].values())  # the text says so
 tally = collections.Counter(exp(i)["verdict"] for i in range(1, 51))
 for k, short in (("supported", "Sup"), ("refuted", "Ref"), ("mixed", "Mix"), ("pending", "Def")):
@@ -149,10 +162,10 @@ FIXED = [("0.85", "chance a branch follows the pattern", "1 - p_irregular"), ("1
          ("164, 3, 4, 0.7", "HumanEval+ problems, visible tests, attempts, temperature", "real_model/agent.py, problems.py"), ("0.8, 0.5, 0.4, half", "values of 1 - q(1 + lambda) in the text, and the q where it is 0", "arithmetic from the equation"), ("4B, 1 to 1.5B, 400", "model sizes and steps in other papers", "their abstracts"), ("125, 5", "failing input", "episodes-qwen2.5-1.5b.jsonl, HumanEval/76"), ("5,000", "steps in the long runs", "suite.py E24, late.py"),
          ("122, 33, four", "the correction: runs repeated, the earlier 12-seed average for random 10% audits (%), and verdicts changed", "docs/INSTRUCTIONS.md, A correction; git history of results/"),
          ("512, 500, 100, 0.1", "test repair: programs in the pool, step where late repair starts, training steps averaged, and the bound on false success there, %", "experiments/repair.py -> PROGRAMS, LATE; E53.json -> E53a.worst"),
-         ("32, 10, 512", "learned auditor: hidden units; audits per step at 2%, attempts per step", "experiments/checker.py -> WIDTH; 64 x 8 attempts"), ("10 of 12, 500, 2,000, 200, 300", "late audits: seeds that must stop, steps audited, the longer run, two of the start steps", "experiments/toolate.py"),
+         ("75, 90, half", "how often the checks miss, or raise a false alarm, %", "experiments/wrongchecks.py -> AMOUNTS"), ("32, 10, 512", "learned auditor: hidden units; audits per step at 2%, attempts per step", "experiments/checker.py -> WIDTH; 64 x 8 attempts"), ("10 of 12, 500, 2,000, 200, 300", "late audits: seeds that must stop, steps audited, the longer run, two of the start steps", "experiments/toolate.py"),
          ("2, 600", "seeds and steps for the transformer", "E31.json -> seeds, notes")]
 (VENUE / "sources.md").write_text("# Sources\n\nEvery number in the paper. Regenerate with `make_all.py`. Experiment files are in `results/experiments/`, the real model's in `results/real_model/`.\n\n"
     "| Macro | Value | Meaning | Computed from |\n|---|---|---|---|\n" + "".join(f"| `\\{n}` | {x} | {m} | {s} |\n" for n, x, m, s in rows)
     + "\n## Fixed settings\n\n| Value | Meaning | Where |\n|---|---|---|\n" + "".join(f"| {a} | {b} | {c} |\n" for a, b, c in FIXED)
-    + "\n## Tables and figures\n\n| Output | Data | Script |\n|---|---|---|\n| tables/arms.tex | summary.json, data/later_runs.json (E52, E25, E13, E16; collect_runs.py) | arms_table.py |\n| figures/learning.pdf | summary.json, Visible tests only | learning.py |\n| figures/long_run.pdf | E24, E51 | long_run.py |\n| figures/late_map.pdf | E55 | late_map.py |\n")
+    + "\n## Tables and figures\n\n| Output | Data | Script |\n|---|---|---|\n| tables/arms.tex | summary.json, data/later_runs.json (E52, E25, E13, E16; collect_runs.py) | arms_table.py |\n| figures/learning.pdf | summary.json, Visible tests only | learning.py |\n| figures/long_run.pdf | E24, E51 | long_run.py |\n| figures/late_map.pdf | E55 | late_map.py |\n| tables/wrong.tex | E56 | wrong_table.py |\n")
 print(len(rows), "values")
