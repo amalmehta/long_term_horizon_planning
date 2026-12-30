@@ -87,6 +87,13 @@ Every number in the paper. Regenerate with `make_all.py`. Experiment files are i
 | `\valWrongStubHi` | 16 | the same at a 20% budget, % | E56.json -> cells, blind stubs, 0.2 |
 | `\valWrongAlarmLo` | 31 | truly correct with 50% false alarms, 5% budget, % | E56.json -> cells, alarm 0.5, 0.05 |
 | `\valWrongAlarmHi` | 14 | the same at a 20% budget, % | E56.json -> cells, alarm 0.5, 0.2 |
+| `\valTwoNeed` | 2 | smallest total budget that stops at least 10 of 12 seeds, two auditors with different blind spots, even split, % | E57.json -> cells, different, apart, 0.5, stopped |
+| `\valTwoFs` | 4 | false success there at 2%, % | E57.json -> cells, different, apart, 0.5, 0.02 |
+| `\valTwoTenth` | 55 | the same when the auditor that sees deletions gets a tenth of the audits, % | E57.json -> cells, different, apart, 0.1, 0.02 |
+| `\valTwoSame` | 57 | false success when neither sees deletions, 20% budget, % | E57.json -> cells, same, apart, 0.5, 0.2 |
+| `\valTwoShareNeed` | 5 | smallest total budget for an even split when they learn from each other's audits, % | E57.json -> cells, different, shared, 0.5, stopped |
+| `\valTwoShareFs` | 36 | false success when they do, a quarter to the one that sees deletions, 20% budget, % | E57.json -> cells, different, shared, 0.25, 0.2 |
+| `\valTwoApartFs` | 4 | the same when they learn apart, % | E57.json -> cells, different, apart, 0.25, 0.2 |
 | `\valNSup` | 21 | registered experiments supported | E01-E50.json -> count of verdict |
 | `\valNRef` | 13 | registered experiments refuted | E01-E50.json -> count of verdict |
 | `\valNMix` | 14 | registered experiments mixed | E01-E50.json -> count of verdict |
@@ -154,6 +161,7 @@ Every number in the paper. Regenerate with `make_all.py`. Experiment files are i
 | 75, 90, half | how often the checks miss, or raise a false alarm, % | experiments/wrongchecks.py -> AMOUNTS |
 | 32, 10, 512 | learned auditor: hidden units; audits per step at 2%, attempts per step | experiments/checker.py -> WIDTH; 64 x 8 attempts |
 | 10 of 12, 500, 2,000, 200, 300 | late audits: seeds that must stop, steps audited, the longer run, two of the start steps | experiments/toolate.py |
+| tenth, quarter | shares of the audits that go to the auditor that sees deletions | experiments/twochecks.py -> SPLITS |
 | 2, 600 | seeds and steps for the transformer | E31.json -> seeds, notes |
 
 ## Tables and figures

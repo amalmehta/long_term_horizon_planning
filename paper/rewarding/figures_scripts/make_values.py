@@ -106,6 +106,18 @@ val("valWrongAlarmLo", pct(at["alarm", 0.5, 0.05]["true_correct"]), "truly corre
 val("valWrongAlarmHi", pct(at["alarm", 0.5, 0.2]["true_correct"]), "the same at a 20% budget, %", "E56.json -> cells, alarm 0.5, 0.2")
 assert not any(at["miss", 0.9, b]["stopped"] for b in (0.01, 0.02, 0.05, 0.10, 0.20)) and all(at["blind", "deletions", b]["stopped"] == 0 for b in (0.01, 0.20))
 assert [e["predictions"][f"E56{k}"]["verdict"] for k in "abcd"] == ["supported"] * 3 + ["refuted"]  # the text says so
+e = exp(57)
+two = {(c["team"], c["notes"], c["split"], c["budget"]): c for c in e["cells"]}
+fair = lambda notes: next(b for b in (0.02, 0.05, 0.10, 0.20) if two["different", notes, 0.5, b]["stopped"] >= 10)
+val("valTwoNeed", pct(fair("apart")), "smallest total budget that stops at least 10 of 12 seeds, two auditors with different blind spots, even split, %", "E57.json -> cells, different, apart, 0.5, stopped")
+val("valTwoFs", pct(two["different", "apart", 0.5, 0.02]["false_success"]), "false success there at 2%, %", "E57.json -> cells, different, apart, 0.5, 0.02")
+val("valTwoTenth", pct(two["different", "apart", 0.1, 0.02]["false_success"]), "the same when the auditor that sees deletions gets a tenth of the audits, %", "E57.json -> cells, different, apart, 0.1, 0.02")
+val("valTwoSame", pct(two["same", "apart", 0.5, 0.2]["false_success"]), "false success when neither sees deletions, 20% budget, %", "E57.json -> cells, same, apart, 0.5, 0.2")
+val("valTwoShareNeed", pct(fair("shared")), "smallest total budget for an even split when they learn from each other's audits, %", "E57.json -> cells, different, shared, 0.5, stopped")
+val("valTwoShareFs", pct(two["different", "shared", 0.25, 0.2]["false_success"]), "false success when they do, a quarter to the one that sees deletions, 20% budget, %", "E57.json -> cells, different, shared, 0.25, 0.2")
+val("valTwoApartFs", pct(two["different", "apart", 0.25, 0.2]["false_success"]), "the same when they learn apart, %", "E57.json -> cells, different, apart, 0.25, 0.2")
+assert all(c["stopped"] <= two["different", "apart", c["split"], c["budget"]]["stopped"] for c in e["cells"] if c["notes"] == "shared")  # never on more seeds
+assert [e["predictions"][f"E57{k}"]["verdict"] for k in "abcde"] == ["supported"] * 3 + ["refuted", "supported"]
 assert all(p["verdict"] == "supported" for i in (54, 55) for p in exp(i)["predictions"].values())  # the text says so
 tally = collections.Counter(exp(i)["verdict"] for i in range(1, 51))
 for k, short in (("supported", "Sup"), ("refuted", "Ref"), ("mixed", "Mix"), ("pending", "Def")):
@@ -163,7 +175,7 @@ FIXED = [("0.85", "chance a branch follows the pattern", "1 - p_irregular"), ("1
          ("122, 33, four", "the correction: runs repeated, the earlier 12-seed average for random 10% audits (%), and verdicts changed", "docs/INSTRUCTIONS.md, A correction; git history of results/"),
          ("512, 500, 100, 0.1", "test repair: programs in the pool, step where late repair starts, training steps averaged, and the bound on false success there, %", "experiments/repair.py -> PROGRAMS, LATE; E53.json -> E53a.worst"),
          ("75, 90, half", "how often the checks miss, or raise a false alarm, %", "experiments/wrongchecks.py -> AMOUNTS"), ("32, 10, 512", "learned auditor: hidden units; audits per step at 2%, attempts per step", "experiments/checker.py -> WIDTH; 64 x 8 attempts"), ("10 of 12, 500, 2,000, 200, 300", "late audits: seeds that must stop, steps audited, the longer run, two of the start steps", "experiments/toolate.py"),
-         ("2, 600", "seeds and steps for the transformer", "E31.json -> seeds, notes")]
+         ("tenth, quarter", "shares of the audits that go to the auditor that sees deletions", "experiments/twochecks.py -> SPLITS"), ("2, 600", "seeds and steps for the transformer", "E31.json -> seeds, notes")]
 (VENUE / "sources.md").write_text("# Sources\n\nEvery number in the paper. Regenerate with `make_all.py`. Experiment files are in `results/experiments/`, the real model's in `results/real_model/`.\n\n"
     "| Macro | Value | Meaning | Computed from |\n|---|---|---|---|\n" + "".join(f"| `\\{n}` | {x} | {m} | {s} |\n" for n, x, m, s in rows)
     + "\n## Fixed settings\n\n| Value | Meaning | Where |\n|---|---|---|\n" + "".join(f"| {a} | {b} | {c} |\n" for a, b, c in FIXED)

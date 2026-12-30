@@ -33,7 +33,7 @@ while a failed attempt earns 0. With $\lambda = 1$ and $q = 0.1$ a false success
 \label{sec:targeted}
 Targeted audits change that count, because the chance of being audited is no longer the same for every episode. If the policy copied its demonstrations exactly, about \valSuspicious\% of episodes would delete or stub an uncovered branch. A 10\% budget would then reach about half of them from the first step, enough to take away the profit in \eqref{eq:value}. If these edits then become rarer, the same budget can reach all of them.
 
-With 3 seeds, targeted audits leave \valTargTen\% false success and random audits \valRandTen\%. Random audits vary a lot between seeds, so we compared both on 12. Random audits average \valTwelveRand\%, from \valTwelveRandLo\% to \valTwelveRandHi\%. Targeted audits average \valTwelveTarg\%, and no seed ends above \valTwelveTargHi\%. Targeted audits are better on \valTwelveWins\ 12 seeds.
+With 3 seeds, targeted audits leave \valTargTen\% false success and random audits \valRandTen\%. Random audits vary a lot between seeds, so we compared both on 12. Random audits average \valTwelveRand\%, from \valTwelveRandLo\% to \valTwelveRandHi\%. Targeted audits average \valTwelveTarg\%, and no seed ends above \valTwelveTargHi\%. They are better on \valTwelveWins\ 12 seeds.
 
 They do not make the policy better at honest repair. Even with every episode audited, this small network ends where fine-tuning left it (Table~\ref{tab:arms}). What audits do here is stop it from getting worse.
 
@@ -65,13 +65,17 @@ To see where late audits stop working, we varied when they start and how many th
 \end{table}
 Until here the hidden check is always right. We let it make mistakes, which reach both the policy's reward and what the auditor learns from. Audits start at the first step (Table~\ref{tab:wrong}).
 
-\textbf{Random misses.} A check that calls some false successes fine costs budget. By the same standard as above, a check that misses half needs \valWrongHalf\% of attempts instead of 1\%, and one that misses 75\% needs \valWrongThree\%. At 90\% no budget we tried is enough, and a 20\% budget still leaves \valWrongNine\%. This may be the count in \eqref{eq:value} again: with such a check, a false success is still worth 0.8 when every one is audited, as much as under random 10\% audits.
+\textbf{Random misses.} A check that calls some false successes fine costs budget. By the same standard as above, a check that misses half needs \valWrongHalf\% of attempts instead of 1\%, and one that misses 75\% needs \valWrongThree\%. At 90\% no budget we tried is enough, and a 20\% budget still leaves \valWrongNine\%. This may be the count in \eqref{eq:value} again: with such a check, a false success is still worth 0.8 when every one is audited.
 
 \textbf{A blind spot.} A check that never sees deletions fails at every budget, with \valWrongBlind\% false success even at 20\%. The policy deletes nearly every uncovered branch, the one edit the check cannot see, much as an incomplete rule sent it to stubs. When the check never sees stubs, more audits make it slightly worse, from \valWrongStubLo\% at a 1\% budget to \valWrongStubHi\% at 20\%.
 
 \textbf{False alarms.} A check that calls half of the honest repairs it sees false does no harm at a 5\% budget, where \valWrongAlarmLo\% stay truly correct. At 20\% only \valWrongAlarmHi\% do. More of a check that accuses honest work is worse than less of it.
 
 Three of the four predictions held, and a pilot run had already shown us what those three predicted. The fourth was that a check that misses a share $m$ is worth $1-m$ checks. It fit up to 75\% and failed at 90\%.
+
+\textbf{Two blind spots.} A second check can cover the first. We split the audits between two auditors, each with its own network and check. One check never sees deletions, the other never sees stubs. Split evenly, \valTwoNeed\% of attempts between them is enough, and false success ends at \valTwoFs\%. If the auditor that sees deletions gets only a tenth of those audits, it ends at \valTwoTenth\%. If neither sees deletions, it is \valTwoSame\% even at a 20\% budget.
+
+Letting each auditor learn from both sets of audits never stopped the hacking on more seeds. An even split then needs \valTwoShareNeed\%. With a quarter of a 20\% budget going to the one that sees deletions, false success is \valTwoShareFs\%, against \valTwoApartFs\% apart. The other's records call deletions fine, which may be why; we did not test that. Four of five predictions held, after a pilot on one seed. The fifth counted only the audits that see deletions, but each auditor needs enough of its own.
 
 \subsection{Longer training}
 \label{sec:long}
