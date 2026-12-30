@@ -79,6 +79,12 @@ Hidden checks that make mistakes (E56, 12 seeds a point) were registered before 
 .venv/bin/python -m experiments.wrongchecks --run --workers 9    # results/experiments/E56.json
 ```
 
+Two reviewers with different blind spots (E57, 12 seeds a point) were registered before any of those seeds ran, in `results/experiments/registered_twochecks.txt`. Four of the five predictions held. E57d did not: it counted only the reviewer who sees deletions, but each reviewer needs enough checks of its own, and 1% was not always enough.
+
+```bash
+.venv/bin/python -m experiments.twochecks --run --workers 9    # results/experiments/E57.json
+```
+
 ## A correction (28 December 2026)
 
 The second stage of training should start with a fresh optimizer. Until this date it did only when the fine-tuned network came from its cache; the first run of each seed kept the optimizer state from fine-tuning. `sft()` now always returns a network with a fresh optimizer, and `tests/test_fresh_optimizer.py` checks it.

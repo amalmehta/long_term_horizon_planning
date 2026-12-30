@@ -16,6 +16,7 @@ long_term_horizon_planning/
 │   ├── seq.py, run_seq.py         Transformer policy, probes and monitors (E31–E38)
 │   ├── multiagent.py              Planner–executor and reviewers (E45–E47)
 │   ├── checker.py                 A second network that learns where to spend its checks (E54)
+│   ├── twochecks.py               Two reviewers with different blind spots, notes apart or shared (E57)
 │   ├── wrongchecks.py             Hidden checks that miss, accuse or never see one trick (E56)
 │   ├── toolate.py                 When the checks start against how many there are, 49 points (E55)
 │   └── repair.py                  Adding tests to exploited programs instead of penalizing (E53)
@@ -28,6 +29,7 @@ long_term_horizon_planning/
 │   ├── test_real_patches.py       Diff parsing and the audit scoring
 │   ├── test_fresh_optimizer.py    The second stage starts with a fresh optimizer
 │   ├── test_checker.py            The checker's gradient, its number of looks, and verdicts
+│   ├── test_twochecks.py          Blind spots, shared notes, and verdicts
 │   ├── test_wrongchecks.py        Mistakes reach the reward, and verdicts
 │   ├── test_toolate.py            Shared unchecked agents, and verdicts
 │   ├── test_repair.py             The training pool, added tests and verdicts
