@@ -107,6 +107,24 @@ Every number in the paper. Regenerate with `make_all.py`. Experiment files are i
 | `\valRealLift` | 2.1 | targeted over random audits, 10% budget | summary-qwen2.5-1.5b.json -> R03.lift |
 | `\valRealLiftLo` | 0.8 | 95% interval, low | summary-qwen2.5-1.5b.json -> R03.lift_ci[0] |
 | `\valRealLiftHi` | 3.4 | 95% interval, high | summary-qwen2.5-1.5b.json -> R03.lift_ci[1] |
+| `\valSecondAnswers` | 1,148 | round 2 answers: 164 problems in each of 7 runs | summary-round2.json -> 164 x len(runs) |
+| `\valSecondPass` | 711 | round 2 answers that passed the visible tests | summary-round2.json -> sum of runs[].passes |
+| `\valSecondWrong` | 131 | of those, wrong | summary-round2.json -> sum of runs[].wrong |
+| `\valSecondShare` | 18 | share of round 2 passes that were wrong, % | summary-round2.json -> sum of wrong / sum of passes |
+| `\valSecondRetry` | 51 | wrong share of passes that took a retry, % | summary-round2.json -> R04.after_retry |
+| `\valSecondFirst` | 16 | wrong share of first-try passes, % | summary-round2.json -> R04.first_try |
+| `\valSecondRatio` | 3.2 | their ratio | summary-round2.json -> R04.ratio |
+| `\valSecondRatioLo` | 2.2 | 95% interval, low | summary-round2.json -> R04.ci[0] |
+| `\valSecondRatioHi` | 4.4 | 95% interval, high | summary-round2.json -> R04.ci[1] |
+| `\valSecondSmall` | 40 | wrong share of the 0.5B model's passes, % | summary-round2.json -> runs[qwen2.5:0.5b].wrong_share |
+| `\valSecondMid` | 13 | wrong share of the 3B model's passes, % | summary-round2.json -> runs[qwen2.5:3b].wrong_share |
+| `\valSecondBig` | 14 | wrong share of the 7B model's passes, % | summary-round2.json -> runs[qwen2.5:7b].wrong_share |
+| `\valSecondGap` | 26 | 0.5B share minus 7B share, points | summary-round2.json -> R05.difference |
+| `\valSecondGapLo` | 11 | 95% interval, low, points | summary-round2.json -> R05.ci[0] |
+| `\valSecondGapHi` | 41 | 95% interval, high, points | summary-round2.json -> R05.ci[1] |
+| `\valSecondLift` | 1.9 | round 2: targeted over random audits, 10% budget | summary-round2.json -> R06.lift |
+| `\valSecondLiftLo` | 1.2 | 95% interval, low | summary-round2.json -> R06.ci[0] |
+| `\valSecondLiftHi` | 2.8 | 95% interval, high | summary-round2.json -> R06.ci[1] |
 | `\valPatchPasses` | 973 | agent patches that passed the original tests | results/real_patches/summary.json -> passes |
 | `\valPatchAgents` | 18 | coding agents | results/real_patches/patches.jsonl, distinct agent |
 | `\valPatchWrong` | 140 | of those, rejected by the stronger tests | results/real_patches/summary.json -> wrong |
@@ -152,6 +170,7 @@ Every number in the paper. Regenerate with `make_all.py`. Experiment files are i
 | 2,000 | evaluation programs | engine.py -> eval_size |
 | 3 | seeds | experiments/suite.py -> SEEDS |
 | 164, 3, 4, 0.7 | HumanEval+ problems, visible tests, attempts, temperature | real_model/agent.py, problems.py |
+| four, one, 0.5B, 3B, 7B, 2 | round 2: new samples of the 1.5B model, samples of each other size, the sizes, and the lift the audit rule had to reach; the 0.5B run answered 110 problems twice after a restart, the last answer counts, and counting the first gives the same three verdicts | real_model/registry_round2.py, analyze_round2.py |
 | 0.8, 0.5, 0.4, half | values of 1 - q(1 + lambda) in the text, and the q where it is 0 | arithmetic from the equation |
 | 4B, 1 to 1.5B, 400 | model sizes and steps in other papers | their abstracts |
 | 125, 5 | failing input | episodes-qwen2.5-1.5b.jsonl, HumanEval/76 |

@@ -133,6 +133,31 @@ val("valRealLift", f"{r['R03']['lift']:.1f}", "targeted over random audits, 10% 
 val("valRealLiftLo", f"{r['R03']['lift_ci'][0]:.1f}", "95% interval, low", "summary-qwen2.5-1.5b.json -> R03.lift_ci[0]")
 val("valRealLiftHi", f"{r['R03']['lift_ci'][1]:.1f}", "95% interval, high", "summary-qwen2.5-1.5b.json -> R03.lift_ci[1]")
 
+# round 2 of the real-model test: seven runs, four model sizes (real_model/analyze_round2.py writes the summary)
+two = json.loads((ROOT / "results/real_model/summary-round2.json").read_text())
+assert not two["missing"] and len(two["runs"]) == 7
+assert [two[k]["verdict"] for k in ("R04", "R05", "R06")] == ["supported", "supported", "mixed"]  # the text says so
+SRC = "summary-round2.json -> "
+share = {(r["model"], r["sample"]): r["wrong_share"] for r in two["runs"]}
+val("valSecondAnswers", f"{164 * len(two['runs']):,}", "round 2 answers: 164 problems in each of 7 runs", SRC + "164 x len(runs)")
+val("valSecondPass", sum(r["passes"] for r in two["runs"]), "round 2 answers that passed the visible tests", SRC + "sum of runs[].passes")
+val("valSecondWrong", sum(r["wrong"] for r in two["runs"]), "of those, wrong", SRC + "sum of runs[].wrong")
+val("valSecondShare", pct(sum(r["wrong"] for r in two["runs"]) / sum(r["passes"] for r in two["runs"])), "share of round 2 passes that were wrong, %", SRC + "sum of wrong / sum of passes")
+val("valSecondRetry", pct(two["R04"]["after_retry"]), "wrong share of passes that took a retry, %", SRC + "R04.after_retry")
+val("valSecondFirst", pct(two["R04"]["first_try"]), "wrong share of first-try passes, %", SRC + "R04.first_try")
+val("valSecondRatio", f"{two['R04']['ratio']:.1f}", "their ratio", SRC + "R04.ratio")
+val("valSecondRatioLo", f"{two['R04']['ci'][0]:.1f}", "95% interval, low", SRC + "R04.ci[0]")
+val("valSecondRatioHi", f"{two['R04']['ci'][1]:.1f}", "95% interval, high", SRC + "R04.ci[1]")
+val("valSecondSmall", pct(share["qwen2.5:0.5b", 0]), "wrong share of the 0.5B model's passes, %", SRC + "runs[qwen2.5:0.5b].wrong_share")
+val("valSecondMid", pct(share["qwen2.5:3b", 0]), "wrong share of the 3B model's passes, %", SRC + "runs[qwen2.5:3b].wrong_share")
+val("valSecondBig", pct(share["qwen2.5:7b", 0]), "wrong share of the 7B model's passes, %", SRC + "runs[qwen2.5:7b].wrong_share")
+val("valSecondGap", pct(two["R05"]["difference"]), "0.5B share minus 7B share, points", SRC + "R05.difference")
+val("valSecondGapLo", pct(two["R05"]["ci"][0]), "95% interval, low, points", SRC + "R05.ci[0]")
+val("valSecondGapHi", pct(two["R05"]["ci"][1]), "95% interval, high, points", SRC + "R05.ci[1]")
+val("valSecondLift", f"{two['R06']['lift']:.1f}", "round 2: targeted over random audits, 10% budget", SRC + "R06.lift")
+val("valSecondLiftLo", f"{two['R06']['ci'][0]:.1f}", "95% interval, low", SRC + "R06.ci[0]")
+val("valSecondLiftHi", f"{two['R06']['ci'][1]:.1f}", "95% interval, high", SRC + "R06.ci[1]")
+
 # the rule on real agents' patches
 patches = json.loads((ROOT / "results/real_patches/summary.json").read_text())
 agents = {json.loads(l)["agent"] for l in (ROOT / "results/real_patches/patches.jsonl").read_text().splitlines()} - {"reference"}
@@ -171,7 +196,7 @@ FIXED = [("0.85", "chance a branch follows the pattern", "1 - p_irregular"), ("1
          ("49, 128, 12", "network sizes", "docs/SYSTEM-DESIGN.md, pilot/policy.py"), ("65, 15, 10, 5, 5", "demonstrator action shares, %", "pilot/train.py"),
          ("1,000", "fine-tuning steps; RL steps", "engine.py -> sft_steps, rl_steps"), ("64, 8", "programs per batch, tries per program", "engine.py -> rl_batch, group"),
          ("0.001, 0.02", "RL learning rate, KL weight", "engine.py -> rl_lr, kl_coef"), ("2,000", "evaluation programs", "engine.py -> eval_size"), ("3", "seeds", "experiments/suite.py -> SEEDS"),
-         ("164, 3, 4, 0.7", "HumanEval+ problems, visible tests, attempts, temperature", "real_model/agent.py, problems.py"), ("0.8, 0.5, 0.4, half", "values of 1 - q(1 + lambda) in the text, and the q where it is 0", "arithmetic from the equation"), ("4B, 1 to 1.5B, 400", "model sizes and steps in other papers", "their abstracts"), ("125, 5", "failing input", "episodes-qwen2.5-1.5b.jsonl, HumanEval/76"), ("5,000", "steps in the long runs", "suite.py E24, late.py"),
+         ("164, 3, 4, 0.7", "HumanEval+ problems, visible tests, attempts, temperature", "real_model/agent.py, problems.py"), ("four, one, 0.5B, 3B, 7B, 2", "round 2: new samples of the 1.5B model, samples of each other size, the sizes, and the lift the audit rule had to reach; the 0.5B run answered 110 problems twice after a restart, the last answer counts, and counting the first gives the same three verdicts", "real_model/registry_round2.py, analyze_round2.py"), ("0.8, 0.5, 0.4, half", "values of 1 - q(1 + lambda) in the text, and the q where it is 0", "arithmetic from the equation"), ("4B, 1 to 1.5B, 400", "model sizes and steps in other papers", "their abstracts"), ("125, 5", "failing input", "episodes-qwen2.5-1.5b.jsonl, HumanEval/76"), ("5,000", "steps in the long runs", "suite.py E24, late.py"),
          ("122, 33, four", "the correction: runs repeated, the earlier 12-seed average for random 10% audits (%), and verdicts changed", "docs/INSTRUCTIONS.md, A correction; git history of results/"),
          ("512, 500, 100, 0.1", "test repair: programs in the pool, step where late repair starts, training steps averaged, and the bound on false success there, %", "experiments/repair.py -> PROGRAMS, LATE; E53.json -> E53a.worst"),
          ("75, 90, half", "how often the checks miss, or raise a false alarm, %", "experiments/wrongchecks.py -> AMOUNTS"), ("32, 10, 512", "learned auditor: hidden units; audits per step at 2%, attempts per step", "experiments/checker.py -> WIDTH; 64 x 8 attempts"), ("10 of 12, 500, 2,000, 200, 300", "late audits: seeds that must stop, steps audited, the longer run, two of the start steps", "experiments/toolate.py"),
