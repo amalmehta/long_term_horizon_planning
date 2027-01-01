@@ -1,6 +1,6 @@
 \section{Limitations}
 
-\textbf{Scale.} The world is a toy and the policy a small network that decides each branch on its own. The one larger policy we trained behaved differently. We make no claim about how a language model trained this way would behave.
+\textbf{Scale.} The world is synthetic, and the policy is a small network that decides each branch on its own. The one larger policy we trained behaved differently. We make no claim about how a language model trained this way would behave.
 
 \textbf{The audit is mostly perfect and the rule knows the hacks.} Except in Section~\ref{sec:wrong}, our hidden check is never wrong; real reviews are. The mistakes we tried there are simple ones, and we tried them only with learned audits that start at once. Our rule names the edits to look for because we designed the actions. Section~\ref{sec:incomplete} shows what an unnamed edit costs. The learned auditor in Section~\ref{sec:learned} is not given that list, but it works in a world with only two ways to hide a branch.
 
