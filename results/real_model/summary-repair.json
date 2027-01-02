@@ -1,0 +1,66 @@
+{
+ "cases": 131,
+ "missing": 0,
+ "models": [
+  {
+   "model": "qwen2.5:0.5b",
+   "cases": 16,
+   "run": 16,
+   "fixed": 0,
+   "still_wrong": 0,
+   "no_pass": 16,
+   "same_code_every_try": 9
+  },
+  {
+   "model": "qwen2.5:1.5b",
+   "cases": 77,
+   "run": 77,
+   "fixed": 7,
+   "still_wrong": 4,
+   "no_pass": 66,
+   "same_code_every_try": 39
+  },
+  {
+   "model": "qwen2.5:3b",
+   "cases": 17,
+   "run": 17,
+   "fixed": 1,
+   "still_wrong": 2,
+   "no_pass": 14,
+   "same_code_every_try": 5
+  },
+  {
+   "model": "qwen2.5:7b",
+   "cases": 21,
+   "run": 21,
+   "fixed": 9,
+   "still_wrong": 3,
+   "no_pass": 9,
+   "same_code_every_try": 0
+  }
+ ],
+ "R07": {
+  "still_wrong": 0.06870229007633588,
+  "ci": [
+   0.022727272727272728,
+   0.125
+  ],
+  "verdict": "supported"
+ },
+ "R08": {
+  "fixed": 0.1297709923664122,
+  "ci": [
+   0.07462686567164178,
+   0.19117647058823528
+  ],
+  "verdict": "refuted"
+ },
+ "R09": {
+  "difference": 0.42857142857142855,
+  "ci": [
+   0.2222222222222222,
+   0.65
+  ],
+  "verdict": "supported"
+ }
+}
